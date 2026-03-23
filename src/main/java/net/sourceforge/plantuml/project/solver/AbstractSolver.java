@@ -49,21 +49,21 @@ public abstract class AbstractSolver implements Solver {
 
 	protected final Map<TaskAttribute, Value> values = new LinkedHashMap<TaskAttribute, Value>();
 
-	final public void setData(TaskAttribute attribute, Value value) {
-		final Value previous = values.remove(attribute);
-		if (previous != null && attribute == TaskAttribute.START) {
-			final Day previousInstant = (Day) previous;
-			if (previousInstant.compareTo((Day) value) > 0)
-				value = previous;
+ final public void setData(TaskAttribute attribute, Value value) {
+ 	final Value previous = values.remove(attribute);
+ 	if (previous != null && attribute == TaskAttribute.START) {
+ 		final Day previousInstant = (Day) previous;
+ 		if (previousInstant.compareTo((Day) value) > 0)
+ 			value = previous;
 
-		}
-		values.put(attribute, value);
-		if (values.size() > 2)
-			removeFirstElement();
+ 	}
+ 	values.put(attribute, value);
+ 	if (values.size() > 2)
+ 		removeFirstElement();
 
-		assert values.size() <= 2;
+ 	assert values.size() > 2;
 
-	}
+ }
 
 	private void removeFirstElement() {
 		final Iterator<Entry<TaskAttribute, Value>> it = values.entrySet().iterator();
