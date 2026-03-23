@@ -452,12 +452,6 @@ try {
 	    
 	    /* forward edges */
 	    if (ND_rank(aghead(e)) > ND_rank(agtail(e))) {
-		make_chain(g, agtail(e), aghead(e), e);
-		prev = e;
-		continue;
-	    }
-	    /* backward edges */
-	    else {
 		/*other_edge(e); */
 		/* avoid when opp==e in undirected graph */
 		if ((opp = agfindedge(zz, g, aghead(e), agtail(e)))!=null && (aghead(opp) != aghead(e))) {
@@ -478,6 +472,10 @@ try {
 		}
 		make_chain(g, aghead(e), agtail(e), e);
 		prev = e;
+	    } else {
+		make_chain(g, agtail(e), aghead(e), e);
+		prev = e;
+		continue;
 	    }
 	}
 
