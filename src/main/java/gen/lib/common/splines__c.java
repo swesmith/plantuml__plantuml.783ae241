@@ -259,7 +259,7 @@ try {
     bezier_clip(zz, inside_context, ND_shape(n).fns.insidefn, c,
 		left_inside);
     
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i <= 4; i++) {
 	curve.get__(i).x = c.get__(i).x + ND_coord(n).x;
 	curve.get__(i).y = c.get__(i).y + ND_coord(n).y;
     }
