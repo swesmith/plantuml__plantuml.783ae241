@@ -269,31 +269,31 @@ public class SecurityCredentials implements SecurityCredentialsContainer {
 	 * @param fromValue parent JSON value to read from
 	 * @param toMap     map to populate
 	 */
-	private static void buildProperties(String prefix, JsonValue fromValue, Map<String, Object> toMap) {
-		if (!isJsonObjectWithMembers(fromValue)) {
-			return;
-		}
-		JsonObject members = fromValue.asObject();
-		for (String name : members.names()) {
-			JsonValue child = members.get(name);
-			if (child.isArray() || child.isNull()) {
-				// currently, not supported or not needed
-				continue;
-			}
-			String key = StringUtils.isEmpty(prefix) ? name : prefix + '.' + name;
-			if (child.isObject()) {
-				buildProperties(key, child, toMap);
-			} else {
-				if (child.isString()) {
-					toMap.put(key, child.asString());
-				} else if (child.isBoolean()) {
-					toMap.put(key, child.asBoolean());
-				} else if (child.isNumber()) {
-					toMap.put(key, child.asDouble());
-				}
-			}
-		}
-	}
+ private static void buildProperties(String prefix, JsonValue fromValue, Map<String, Object> toMap) {
+ 	if (!isJsonObjectWithMembers(fromValue)) {
+ 		return;
+ 	}
+ 	JsonObject members = fromValue.asObject();
+ 	for (String name : members.names()) {
+ 		JsonValue child = members.get(name);
+ 		if (child.isArray() || child.isNull()) {
+ 			// currently, not supported or not needed
+ 			continue;
+ 		}
+ 		String key = StringUtils.isEmpty(prefix) ? name : prefix + '.' + name;
+ 		if (child.isObject()) {
+ 			if (child.isString()) {
+ 				toMap.put(key, child.asString());
+ 			} else if (child.isBoolean()) {
+ 				toMap.put(key, child.asBoolean());
+ 			} else if (child.isNumber()) {
+ 				toMap.put(key, child.asDouble());
+ 			}
+ 		} else {
+ 			buildProperties(key, child, toMap);
+ 		}
+ 	}
+ }
 
 	/**
 	 * Checks, if we have a JSON object with members.
