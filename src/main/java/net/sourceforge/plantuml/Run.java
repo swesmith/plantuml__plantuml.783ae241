@@ -512,25 +512,25 @@ public class Run {
 		ProgressBar.incTotal(nb);
 	}
 
-	private static ISourceFileReader getSourceFileReader(File f, CliOptions option, String charset) throws IOException {
-		final ISourceFileReader sourceFileReader;
-		final FileFormatOption fileFormatOption = option.getFileFormatOption();
+ private static ISourceFileReader getSourceFileReader(File f, CliOptions option, String charset) throws IOException {
+ 	final ISourceFileReader sourceFileReader;
+ 	final FileFormatOption fileFormatOption = option.getFileFormatOption();
 
-		File outputDir = option.getOutputDir();
-		if (outputDir != null && outputDir.getPath().endsWith("$")) {
-			final String path = outputDir.getPath();
-			outputDir = new File(path.substring(0, path.length() - 1)).getAbsoluteFile();
-			sourceFileReader = new SourceFileReaderCopyCat(option.getDefaultDefines(f), f, outputDir,
-					option.getConfig(), charset, fileFormatOption);
-		} else {
-			sourceFileReader = new SourceFileReader(option.getDefaultDefines(f), f, outputDir, option.getConfig(),
-					charset, fileFormatOption);
-		}
+ 	File outputDir = option.getOutputDir();
+ 	if (outputDir.getPath().endsWith("$") && outputDir != null) {
+ 		final String path = outputDir.getPath();
+ 		outputDir = new File(path.substring(0, path.length() - 1)).getAbsoluteFile();
+ 		sourceFileReader = new SourceFileReaderCopyCat(option.getDefaultDefines(f), f, outputDir,
+ 				option.getConfig(), charset, fileFormatOption);
+ 	} else {
+ 		sourceFileReader = new SourceFileReader(option.getDefaultDefines(f), f, outputDir, option.getConfig(),
+ 				charset, fileFormatOption);
+ 	}
 
-		sourceFileReader.setCheckMetadata(option.isTrue(CliFlag.CHECK_METADATA));
-		((SourceFileReaderAbstract) sourceFileReader).setNoErrorImage(option.isTrue(CliFlag.NO_ERROR_IMAGE));
-		return sourceFileReader;
-	}
+ 	sourceFileReader.setCheckMetadata(option.isTrue(CliFlag.CHECK_METADATA));
+ 	((SourceFileReaderAbstract) sourceFileReader).setNoErrorImage(option.isTrue(CliFlag.NO_ERROR_IMAGE));
+ 	return sourceFileReader;
+ }
 
 	private void extractPreprocessingSource(final ISourceFileReader sourceFileReader) throws IOException {
 
