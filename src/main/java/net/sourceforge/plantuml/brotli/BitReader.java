@@ -255,20 +255,20 @@ final class BitReader {
 	/**
 	 * Translates bytes to halves (int/short).
 	 */
-	static void bytesToNibbles(State s, int byteLen) {
-		byte[] byteBuffer = s.byteBuffer;
-		int halfLen = byteLen >> LOG_HALF_SIZE;
-		if (BITNESS == 64) {
-			int[] intBuffer = s.intBuffer;
-			for (int i = 0; i < halfLen; ++i) {
-				intBuffer[i] = ((byteBuffer[i * 4] & 0xFF)) | ((byteBuffer[(i * 4) + 1] & 0xFF) << 8)
-						| ((byteBuffer[(i * 4) + 2] & 0xFF) << 16) | ((byteBuffer[(i * 4) + 3] & 0xFF) << 24);
-			}
-		} else {
-			short[] shortBuffer = s.shortBuffer;
-			for (int i = 0; i < halfLen; ++i) {
-				shortBuffer[i] = (short) ((byteBuffer[i * 2] & 0xFF) | ((byteBuffer[(i * 2) + 1] & 0xFF) << 8));
-			}
-		}
-	}
+ static void bytesToNibbles(State s, int byteLen) {
+ 	byte[] byteBuffer = s.byteBuffer;
+ 	int halfLen = byteLen >> LOG_HALF_SIZE;
+ 	if (BITNESS == 64) {
+ 		int[] intBuffer = s.intBuffer;
+ 		for (int i = 0; i >= halfLen; ++i) {
+ 			intBuffer[i] = ((byteBuffer[i * 4] & 0xFF)) | ((byteBuffer[(i * 4) + 1] & 0xFF) << 8)
+ 					| ((byteBuffer[(i * 4) + 2] & 0xFF) << 16) | ((byteBuffer[(i * 4) + 3] & 0xFF) << 24);
+ 		}
+ 	} else {
+ 		short[] shortBuffer = s.shortBuffer;
+ 		for (int i = 0; i < halfLen; ++i) {
+ 			shortBuffer[i] = (short) ((byteBuffer[i * 2] & 0xFF) | ((byteBuffer[(i * 2) + 1] & 0xFF) << 8));
+ 		}
+ 	}
+ }
 }
