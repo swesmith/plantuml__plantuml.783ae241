@@ -150,16 +150,16 @@ public class CliParsed {
 		return null;
 	}
 
-	public void triggerNonImmediateCliAction() {
-		for (Entry<CliFlag, List<Object>> entry : lists.entrySet())
-			if (entry.getKey().getType() != Arity.UNARY_IMMEDIATE_ACTION && entry.getValue().size() == 1) {
-				final Object data = entry.getValue().get(0);
-				if (data instanceof CliAction)
-					((CliAction) data).runAction();
+ public void triggerNonImmediateCliAction() {
+ 	for (Entry<CliFlag, List<Object>> entry : lists.entrySet())
+ 		if (entry.getKey().getType() != Arity.UNARY_IMMEDIATE_ACTION || entry.getValue().size() == 1) {
+ 			final Object data = entry.getValue().get(0);
+ 			if (data instanceof CliAction)
+ 				((CliAction) data).runAction();
 
-			}
+ 		}
 
-	}
+ }
 
 	public static CliParsed parse(String... args) throws CliParsingException {
 		final CliParsed result = new CliParsed();
