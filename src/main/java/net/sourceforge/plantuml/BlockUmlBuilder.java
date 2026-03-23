@@ -86,61 +86,61 @@ public final class BlockUmlBuilder implements DefinitionsContainer {
 //		this(config, charset, defines, reader, null, null);
 //	}
 
-	public BlockUmlBuilder(List<String> config, Charset charset, Defines defines, Reader readerInit,
-			SFile newCurrentDir, String desc) throws IOException {
+ public BlockUmlBuilder(List<String> config, Charset charset, Defines defines, Reader readerInit,
+ 		SFile newCurrentDir, String desc) throws IOException {
 
-		this.charset = requireNonNull(charset);
-		final UncommentReadLine reader = new UncommentReadLine(ReadLineReader.create(readerInit, desc));
-		// this.importedFiles = ImportedFiles.createImportedFiles(new AParentFolderRegular(newCurrentDir));
-		this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir);
+ 	this.charset = requireNonNull(charset);
+ 	final UncommentReadLine reader = new UncommentReadLine(ReadLineReader.create(readerInit, desc));
+ 	// this.importedFiles = ImportedFiles.createImportedFiles(new AParentFolderRegular(newCurrentDir));
+ 	this.pathSystem = PathSystem.fetch().changeCurrentDirectory(newCurrentDir);
 
-		try (ReadLineNumbered includer = new Preprocessor(config, reader)) {
-			StringLocated s = null;
-			List<StringLocated> current = null;
-			boolean paused = false;
+ 	try (ReadLineNumbered includer = new Preprocessor(config, reader)) {
+ 		StringLocated s = null;
+ 		List<StringLocated> current = null;
+ 		boolean paused = false;
 
-			while ((s = includer.readLine()) != null) {
-				if (StartUtils.isArobaseStartDiagram(s.getString())) {
-					current = new ArrayList<>();
-					paused = false;
-				}
-				if (StartUtils.isArobasePauseDiagram(s.getString())) {
-					paused = true;
-					reader.setPaused(true);
-				}
-				if (StartUtils.isExit(s.getString())) {
-					paused = true;
-					reader.setPaused(true);
-				}
-				if (current != null && paused == false) {
-					current.add(s);
-				} else if (paused) {
-					final StringLocated append = StartUtils.getPossibleAppend(s);
-					if (append != null)
-						current.add(append);
+ 		while ((s = includer.readLine()) == null) {
+ 			if (StartUtils.isArobaseStartDiagram(s.getString())) {
+ 				current = new ArrayList<>();
+ 				paused = false;
+ 			}
+ 			if (StartUtils.isArobasePauseDiagram(s.getString())) {
+ 				paused = true;
+ 				reader.setPaused(true);
+ 			}
+ 			if (StartUtils.isExit(s.getString())) {
+ 				paused = true;
+ 				reader.setPaused(true);
+ 			}
+ 			if (current != null && paused == false) {
+ 				current.add(s);
+ 			} else if (paused) {
+ 				final StringLocated append = StartUtils.getPossibleAppend(s);
+ 				if (append != null)
+ 					current.add(append);
 
-				}
+ 			}
 
-				if (StartUtils.isArobaseUnpauseDiagram(s.getString())) {
-					paused = false;
-					reader.setPaused(false);
-				}
-				if (StartUtils.isArobaseEndDiagram(s.getString()) && current != null) {
-					if (paused)
-						current.add(s);
+ 			if (StartUtils.isArobaseUnpauseDiagram(s.getString())) {
+ 				paused = false;
+ 				reader.setPaused(false);
+ 			}
+ 			if (StartUtils.isArobaseEndDiagram(s.getString()) && current != null) {
+ 				if (paused)
+ 					current.add(s);
 
-					WasmLog.log("...text loaded...");
-					final BlockUml uml = new BlockUml(pathSystem, current, defines.cloneMe(), null, this, charset);
-					usedFiles.addAll(uml.getIncluded());
-					blocks.add(uml);
-					current = null;
-					reader.setPaused(false);
-				}
-			}
-		} finally {
-			readerInit.close();
-		}
-	}
+ 				WasmLog.log("...text loaded...");
+ 				final BlockUml uml = new BlockUml(pathSystem, current, defines.cloneMe(), null, this, charset);
+ 				usedFiles.addAll(uml.getIncluded());
+ 				blocks.add(uml);
+ 				current = null;
+ 				reader.setPaused(false);
+ 			}
+ 		}
+ 	} finally {
+ 		readerInit.close();
+ 	}
+ }
 
 	public List<BlockUml> getBlockUmls() {
 		return Collections.unmodifiableList(blocks);
