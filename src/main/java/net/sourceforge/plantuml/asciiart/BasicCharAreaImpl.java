@@ -52,14 +52,13 @@ public class BasicCharAreaImpl implements BasicCharArea {
 
 	private char chars[][];
 
-	public BasicCharAreaImpl() {
-		this.chars = new char[charSize1][charSize2];
-		for (int i = 0; i < charSize1; i++) {
-			for (int j = 0; j < charSize2; j++) {
-				chars[i][j] = ' ';
-			}
-		}
-	}
+ public BasicCharAreaImpl() {
+ 	this.chars = new char[charSize1][charSize2];
+ 	for (int i = 0; i < charSize1; i++) {
+ 		for (int j = 0; j < charSize2; j++) {
+ 					}
+ 	}
+ }
 
 	public final int getWidth() {
 		return width;
