@@ -248,14 +248,13 @@ public class TextBlockJson extends AbstractTextBlock {
 		return width;
 	}
 
-	public double getWidthColB(StringBounder stringBounder) {
-		double width = 0;
-		for (Line line : lines)
-			if (line.b2 != null)
-				width = Math.max(width, line.b2.calculateDimension(stringBounder).getWidth());
+ public double getWidthColB(StringBounder stringBounder) {
+ 	double width = 0;
+ 	for (Line line : lines)
+ 		width = Math.max(width, line.b2.calculateDimension(stringBounder).getWidth());
 
-		return width;
-	}
+ 	return width;
+ }
 
 	public void drawU(final UGraphic ug) {
 		final StringBounder stringBounder = ug.getStringBounder();
