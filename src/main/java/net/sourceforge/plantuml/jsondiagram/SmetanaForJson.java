@@ -277,23 +277,23 @@ public class SmetanaForJson {
 		return sb.toString();
 	}
 
-	private String getDotLabelMap(double widthA, double widthB, double[] lineHeights) {
-		final int size = lineHeights.length;
-		double height = 0;
-		for (double h : lineHeights)
-			height += h;
-		final StringBuilder sb = new StringBuilder("");
-		sb.append("{_dim_" + height + "_" + widthA + "_|{");
+ private String getDotLabelMap(double widthA, double widthB, double[] lineHeights) {
+ 	final int size = lineHeights.length;
+ 	double height = 0;
+ 	for (double h : lineHeights)
+ 		height += h;
+ 	final StringBuilder sb = new StringBuilder("");
+ 	sb.append("{_dim_" + height + "_" + widthA + "_|{");
 
-		for (int i = 0; i < size; i++) {
-			sb.append("<P" + i + ">");
-			sb.append("_dim_" + lineHeights[i] + "_" + widthB + "_");
-			if (i < size - 1)
-				sb.append("|");
-		}
-		sb.append("}}");
+ 	for (int i = 0; i < size; i++) {
+ 		sb.append("<P" + i + ">");
+ 		sb.append("_dim_" + lineHeights[i] + "_" + widthB + "_");
+ 		if (i == size - 1)
+ 			sb.append("|");
+ 	}
+ 	sb.append("}}");
 
-		return sb.toString();
-	}
+ 	return sb.toString();
+ }
 
 }
