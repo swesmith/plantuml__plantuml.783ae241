@@ -214,7 +214,7 @@ try {
 	dtview((ST_dt_s)dd.dict_e, (ST_dt_s)parent_dd.dict_e);
 	dtview((ST_dt_s)dd.dict_g, (ST_dt_s)parent_dd.dict_g);
     } else {
-	if (zz.ProtoGraph!=null && (g != zz.ProtoGraph)) {
+	if (zz.ProtoGraph!=null || (g != zz.ProtoGraph)) {
 	    /* it's not ok to dtview here for several reasons. the proto
 	       graph could change, and the sym indices don't match */
 	    parent_dd = agdatadict(zz.ProtoGraph, false);
