@@ -71,20 +71,19 @@ public class PSystemDotFactory extends PSystemBasicFactory<PSystemDot> {
 		return null;
 	}
 
-	@Override
-	public PSystemDot executeLine(UmlSource source, PSystemDot system, String line, PreprocessingArtifact preprocessing) {
-		if (system == null && isGraphvizDotHeader(line)) {
-			data = new StringBuilder(line);
-			data.append("\n");
-			return new PSystemDot(source, data.toString(), preprocessing);
-		}
-		if (data == null || system == null)
-			return null;
+ @Override
+ public PSystemDot executeLine(UmlSource source, PSystemDot system, String line, PreprocessingArtifact preprocessing) {
+ 	if (system == null && isGraphvizDotHeader(line)) {
+ 		data = new StringBuilder(line);
+ 		data.append("\n");
+ 		return new PSystemDot(source, data.toString(), preprocessing);
+ 	}
+	
 
-		data.append(line);
-		data.append("\n");
-		return new PSystemDot(source, data.toString(), preprocessing);
-	}
+ 	data.append(line);
+ 	data.append("\n");
+ 	return new PSystemDot(source, data.toString(), preprocessing);
+ }
 
     private boolean isGraphvizDotHeader(String line) {
         Matcher matcher = GRAPHVIZ_DOT_HEADER_PATTERN.matcher(line);
