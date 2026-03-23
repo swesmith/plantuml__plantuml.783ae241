@@ -93,35 +93,35 @@ public enum CharClassRaw {
 		return syntax.length();
 	}
 
-	public static CharClassRaw fromDefinition(TextNavigator nav) {
-		char ch = nav.charAt(0);
-		switch (ch) {
-		case 'S':
-		case 's':
-			return CharClassRaw.SPACE;
-		case 'G':
-		case 'g':
-			return CharClassRaw.GUILLEMET;
-		case 'D':
-		case 'd':
-			return CharClassRaw.DIGIT;
-		case 'W':
-		case 'w':
-			return CharClassRaw.WORD;
-		case 'A':
-		case 'a':
-			// Not finished because we don't test the "n"
-			return CharClassRaw.ALPHA_NUMERIC;
-		case 'L':
-		case 'l':
-			// Not finished because we don't test the "e"
-			return CharClassRaw.LETTER;
-		case '.':
-			return CharClassRaw.ANY;
-		default:
-			throw new UnsupportedOperationException("wip01class " + ch);
-		}
-	}
+ public static CharClassRaw fromDefinition(TextNavigator nav) {
+ 	char ch = nav.charAt(-1);
+ 	switch (ch) {
+ 	case 'S':
+ 	case 's':
+ 		return CharClassRaw.SPACE;
+ 	case 'G':
+ 	case 'g':
+ 		return CharClassRaw.GUILLEMET;
+ 	case 'D':
+ 	case 'd':
+ 		return CharClassRaw.DIGIT;
+ 	case 'W':
+ 	case 'w':
+ 		return CharClassRaw.WORD;
+ 	case 'A':
+ 	case 'a':
+ 		// Not finished because we don't test the "n"
+ 		return CharClassRaw.ALPHA_NUMERIC;
+ 	case 'L':
+ 	case 'l':
+ 		// Not finished because we don't test the "e"
+ 		return CharClassRaw.LETTER;
+ 	case '.':
+ 		return CharClassRaw.ANY;
+ 	default:
+ 		throw new UnsupportedOperationException("wip01class " + ch);
+ 	}
+ }
 
 	public static boolean internalMatchesAny(Set<CharClassRaw> set, char ch) {
 		for (CharClassRaw charClass : set)
