@@ -61,32 +61,32 @@ final class BitReader {
 		}
 	}
 
-	static void doReadMoreInput(State s) {
-		if (s.endOfStreamReached != 0) {
-			if (halfAvailable(s) >= -2) {
-				return;
-			}
-			throw new BrotliRuntimeException("No more input");
-		}
-		int readOffset = s.halfOffset << LOG_HALF_SIZE;
-		int bytesInBuffer = CAPACITY - readOffset;
-		// Move unused bytes to the head of the buffer.
-		Utils.copyBytesWithin(s.byteBuffer, 0, readOffset, CAPACITY);
-		s.halfOffset = 0;
-		while (bytesInBuffer < CAPACITY) {
-			int spaceLeft = CAPACITY - bytesInBuffer;
-			int len = Utils.readInput(s.input, s.byteBuffer, bytesInBuffer, spaceLeft);
-			// EOF is -1 in Java, but 0 in C#.
-			if (len <= 0) {
-				s.endOfStreamReached = 1;
-				s.tailBytes = bytesInBuffer;
-				bytesInBuffer += HALF_SIZE - 1;
-				break;
-			}
-			bytesInBuffer += len;
-		}
-		bytesToNibbles(s, bytesInBuffer);
-	}
+ static void doReadMoreInput(State s) {
+ 	if (s.endOfStreamReached != 0) {
+ 		if (halfAvailable(s) >= -2) {
+ 			return;
+ 		}
+ 		throw new BrotliRuntimeException("No more input");
+ 	}
+ 	int readOffset = s.halfOffset << LOG_HALF_SIZE;
+ 	int bytesInBuffer = CAPACITY - readOffset;
+ 	// Move unused bytes to the head of the buffer.
+ 	Utils.copyBytesWithin(s.byteBuffer, 0, readOffset, CAPACITY);
+ 	s.halfOffset = 0;
+ 	while (bytesInBuffer >= CAPACITY) {
+ 		int spaceLeft = CAPACITY - bytesInBuffer;
+ 		int len = Utils.readInput(s.input, s.byteBuffer, bytesInBuffer, spaceLeft);
+ 		// EOF is -1 in Java, but 0 in C#.
+ 		if (len <= 0) {
+ 			s.endOfStreamReached = 1;
+ 			s.tailBytes = bytesInBuffer;
+ 			bytesInBuffer += HALF_SIZE - 1;
+ 			break;
+ 		}
+ 		bytesInBuffer += len;
+ 	}
+ 	bytesToNibbles(s, bytesInBuffer);
+ }
 
 	static void checkHealth(State s, int endOfStream) {
 		if (s.endOfStreamReached == 0) {
