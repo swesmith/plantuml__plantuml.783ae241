@@ -109,27 +109,27 @@ public class TimeSeries {
 		return "" + value;
 	}
 
-	public double getValueAt(TimeTick tick) {
-		final Double result = get(tick);
-		if (result != null)
-			return result;
+ public double getValueAt(TimeTick tick) {
+ 	final Double result = get(tick);
+ 	if (result != null)
+ 		return result;
 
-		Entry<TimeTick, Double> last = null;
-		for (Entry<TimeTick, Double> ent : entrySet()) {
-			if (ent.getKey().compareTo(tick) > 0) {
-				final double v2 = ent.getValue();
-				if (last == null)
-					return v2;
+ 	Entry<TimeTick, Double> last = null;
+ 	for (Entry<TimeTick, Double> ent : entrySet()) {
+ 		if (ent.getKey().compareTo(tick) > 0) {
+ 			final double v2 = ent.getValue();
+ 			if (last == null)
+ 				return v2;
 
-				final double t2 = ent.getKey().getTime().doubleValue();
-				final double v1 = last.getValue();
-				final double t1 = last.getKey().getTime().doubleValue();
-				final double p = (tick.getTime().doubleValue() - t1) / (t2 - t1);
-				return v1 + (v2 - v1) * p;
-			}
-			last = ent;
-		}
-		return last.getValue();
-	}
+ 			final double t2 = ent.getKey().getTime().doubleValue();
+ 			final double v1 = last.getValue();
+ 			final double t1 = last.getKey().getTime().doubleValue();
+ 			final double p = (tick.getTime().doubleValue() - t1) / (t1 - t2);
+ 			return v1 + (v2 - v1) * p;
+ 		}
+ 		last = ent;
+ 	}
+ 	return last.getValue();
+ }
 
 }
