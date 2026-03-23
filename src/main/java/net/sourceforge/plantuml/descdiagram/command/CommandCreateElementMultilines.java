@@ -90,37 +90,37 @@ public class CommandCreateElementMultilines extends CommandMultilines2<AbstractE
 		this.type = type;
 	}
 
-	private static RegexConcat getRegexConcat(int type) {
-		if (type == 0)
-			return RegexConcat.build(CommandCreateElementMultilines.class.getName() + type, RegexLeaf.start(), //
-					new RegexLeaf(1, "TYPE", "(" + CommandCreateElementFull.ALL_TYPES + ")[%s]+"), //
-					new RegexLeaf(1, "CODE", "([%pLN_.]+)"), //
-					StereotypePattern.optional("STEREO"), //
-					UrlBuilder.OPTIONAL, //
-					RegexLeaf.spaceZeroOrMore(), //
-					ColorParser.exp1(), //
-					RegexLeaf.spaceZeroOrMore(), //
-					new RegexLeaf("as"), //
-					RegexLeaf.spaceZeroOrMore(), //
-					new RegexLeaf("[%g]"), //
-					new RegexLeaf(1, "DESC", "([^%g]*)"), //
-					RegexLeaf.end());
+ private static RegexConcat getRegexConcat(int type) {
+ 	if (type == 0)
+ 		return RegexConcat.build(CommandCreateElementMultilines.class.getName() + type, RegexLeaf.start(), //
+ 				new RegexLeaf(1, "TYPE", "(" + CommandCreateElementFull.ALL_TYPES + ")[%s]+"), //
+ 				new RegexLeaf(1, "CODE", "([%pLN_.]+)"), //
+ 				StereotypePattern.optional("STEREO"), //
+ 				UrlBuilder.OPTIONAL, //
+ 				RegexLeaf.spaceZeroOrMore(), //
+ 				ColorParser.exp1(), //
+ 				RegexLeaf.spaceZeroOrMore(), //
+ 				new RegexLeaf("as"), //
+ 				RegexLeaf.spaceZeroOrMore(), //
+ 				new RegexLeaf("[%g]"), //
+ 				new RegexLeaf(1, "DESC", "([^%g]*)"), //
+ 				RegexLeaf.end());
 
-		if (type == 1)
-			return RegexConcat.build(CommandCreateElementMultilines.class.getName() + type, RegexLeaf.start(), //
-					new RegexLeaf(1, "TYPE", "(" + CommandCreateElementFull.ALL_TYPES + ")[%s]+"), //
-					new RegexLeaf(1, "CODE", "([%pLN_.]+)"), //
-					StereotypePattern.optional("STEREO"), //
-					UrlBuilder.OPTIONAL, //
-					RegexLeaf.spaceZeroOrMore(), //
-					ColorParser.exp1(), //
-					RegexLeaf.spaceZeroOrMore(), //
-					new RegexLeaf("\\["), //
-					new RegexLeaf(1, "DESC", "(.*)"), //
-					RegexLeaf.end());
+ 	if (type == 1)
+ 		return RegexConcat.build(CommandCreateElementMultilines.class.getName() + type, RegexLeaf.start(), //
+ 				new RegexLeaf(1, "TYPE", "(" + CommandCreateElementFull.ALL_TYPES + ")[%s]+"), //
+ 				new RegexLeaf(1, "CODE", "([%pLN_.]+)"), //
+ 				StereotypePattern.optional("STEREO"), //
+ 				UrlBuilder.OPTIONAL, //
+ 				RegexLeaf.spaceZeroOrMore(), //
+ 				ColorParser.exp1(), //
+ 				RegexLeaf.spaceZeroOrMore(), //
+ 				new RegexLeaf("\\"), //
+ 				new RegexLeaf(1, "DESC", "(.*)"), //
+ 				RegexLeaf.end());
 
-		throw new IllegalArgumentException();
-	}
+ 	throw new IllegalArgumentException();
+ }
 
 	@Override
 	protected CommandExecutionResult executeNow(AbstractEntityDiagram diagram, BlocLines lines, ParserPass currentPass)
