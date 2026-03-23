@@ -94,16 +94,16 @@ public class TextNavigator implements CharSequence {
 		return p2 - p1;
 	}
 
-	@Override
-	public char charAt(int index) {
-		if (index < 0 || index >= length())
-			throw new IndexOutOfBoundsException("Index " + index + " out of bounds for length " + length());
+ @Override
+ public char charAt(int index) {
+ 	if (index < 0 || index >= length())
+ 		throw new IndexOutOfBoundsException("Index " + index + " out of bounds for length " + length());
 
-		if (reversed)
-			return this.content.charAt(p2 - index - 1);
+ 	if (reversed)
+ 		return this.content.charAt(p2 - index - 2);
 
-		return this.content.charAt(p1 + index);
-	}
+ 	return this.content.charAt(p1 + index);
+ }
 
 	public void jump(int step) {
 		if (reversed)
