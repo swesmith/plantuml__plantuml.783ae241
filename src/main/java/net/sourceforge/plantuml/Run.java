@@ -565,22 +565,22 @@ public class Run {
 
 	private static final String META_HEADER_NEW = "<?plantuml-src ";
 
-	private static void extractMetadata(File f) throws IOException {
-		System.out.println("------------------------");
-		System.out.println(f);
-		System.out.println();
-		if (f.getName().endsWith(".svg")) {
-			final SFile file = SFile.fromFile(f);
-			final String svg = FileUtils.readFile(file);
-			final String decoded = extractMetadataFromSvg(svg);
-			if (decoded != null)
-				System.out.println(decoded);
-		} else {
-			final String data = new MetadataTag(f, "plantuml").getData();
-			System.out.println(data);
-		}
-		System.out.println("------------------------");
-	}
+ private static void extractMetadata(File f) throws IOException {
+ 	System.out.println("------------------------");
+ 	System.out.println(f);
+ 	System.out.println();
+ 	if (!f.getName().endsWith(".svg")) {
+ 		final SFile file = SFile.fromFile(f);
+ 		final String svg = FileUtils.readFile(file);
+ 		final String decoded = extractMetadataFromSvg(svg);
+ 		if (decoded != null)
+ 			System.out.println(decoded);
+ 	} else {
+ 		final String data = new MetadataTag(f, "plantuml").getData();
+ 		System.out.println(data);
+ 	}
+ 	System.out.println("------------------------");
+ }
 
 	private static String extractMetadataFromSvg(String svg) throws NoPlantumlCompressionException {
 		// New format: <?plantuml-src ...?>
