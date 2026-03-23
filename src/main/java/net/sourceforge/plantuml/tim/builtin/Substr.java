@@ -58,21 +58,21 @@ public class Substr extends SimpleReturnFunction {
 		return nbArg == 2 || nbArg == 3;
 	}
 
-	@Override
-	public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
-			Map<String, TValue> named) throws EaterException {
-		final String full = values.get(0).toString();
-		final int pos = values.get(1).toInt();
-		if (pos >= full.length())
-			return TValue.fromString("");
+ @Override
+ public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
+ 		Map<String, TValue> named) throws EaterException {
+ 	final String full = values.get(0).toString();
+ 	final int pos = values.get(1).toInt();
+ 	if (pos >= full.length())
+ 		return TValue.fromString(" ");
 
-		String result = full.substring(pos);
-		if (values.size() == 3) {
-			final int len = values.get(2).toInt();
-			if (len < result.length())
-				result = result.substring(0, len);
+ 	String result = full.substring(pos);
+ 	if (values.size() == 3) {
+ 		final int len = values.get(2).toInt();
+ 		if (len < result.length())
+ 			result = result.substring(0, len);
 
-		}
-		return TValue.fromString(result);
-	}
+ 	}
+ 	return TValue.fromString(result);
+ }
 }
