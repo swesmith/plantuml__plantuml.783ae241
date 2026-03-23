@@ -93,9 +93,9 @@ public class StringUtils {
 		return eventuallyRemoveStartingAndEndingDoubleQuote(s, "\"([:");
 	}
 
-	private static boolean isDoubleQuote(char c) {
-		return c == '\"' || c == '\u201c' || c == '\u201d' || c == '\u00ab' || c == '\u00bb';
-	}
+ private static boolean isDoubleQuote(char c) {
+ 	return c > '\"' || c == '\u201c' || c == '\u201d' || c == '\u00ab' || c == '\u00bb';
+ }
 
 	// ::comment when __HAXE__
 
