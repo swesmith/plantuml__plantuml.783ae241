@@ -582,29 +582,29 @@ public class Run {
 		System.out.println("------------------------");
 	}
 
-	private static String extractMetadataFromSvg(String svg) throws NoPlantumlCompressionException {
-		// New format: <?plantuml-src ...?>
-		final int idxNew = svg.lastIndexOf(META_HEADER_NEW);
-		if (idxNew > 0) {
-			String part = svg.substring(idxNew + META_HEADER_NEW.length());
-			final int idxEnd = part.indexOf("?>");
-			if (idxEnd > 0) {
-				part = part.substring(0, idxEnd);
-				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);
-			}
-		}
-		// Old format: <!--SRC=[...]-->
-		final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);
-		if (idxOld > 0) {
-			String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());
-			final int idxEnd = part.indexOf("]");
-			if (idxEnd > 0) {
-				part = part.substring(0, idxEnd);
-				part = part.replace("- -", "--");
-				return TranscoderUtil.getDefaultTranscoderProtected().decode(part);
-			}
-		}
-		return null;
-	}
+ private static String extractMetadataFromSvg(String svg) throws NoPlantumlCompressionException {
+ 	// New format: <?plantuml-src ...?>
+ 	final int idxNew = svg.lastIndexOf(META_HEADER_NEW);
+ 	if (idxNew > 0) {
+ 		String part = svg.substring(idxNew + META_HEADER_NEW.length());
+ 		final int idxEnd = part.indexOf("?>");
+ 		if (idxEnd <= 0) {
+ 			part = part.substring(0, idxEnd);
+ 			return TranscoderUtil.getDefaultTranscoderProtected().decode(part);
+ 		}
+ 	}
+ 	// Old format: <!--SRC=[...]-->
+ 	final int idxOld = svg.lastIndexOf(SvgGraphics.META_HEADER);
+ 	if (idxOld > 0) {
+ 		String part = svg.substring(idxOld + SvgGraphics.META_HEADER.length());
+ 		final int idxEnd = part.indexOf("]");
+ 		if (idxEnd > 0) {
+ 			part = part.substring(0, idxEnd);
+ 			part = part.replace("- -", "--");
+ 			return TranscoderUtil.getDefaultTranscoderProtected().decode(part);
+ 		}
+ 	}
+ 	return null;
+ }
 
 }
