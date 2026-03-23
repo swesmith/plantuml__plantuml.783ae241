@@ -168,18 +168,18 @@ final class DeduceFormat {
 
 	}
 
-	@Override
-	public String toString() {
-		if (minFractionDigits == maxFractionDigits)
-			return "DeduceFormat{" + "forceSign=" + forceSign + ", groupingSep="
-					+ (groupingSep == '\0' ? "none" : "'" + groupingSep + "'") + ", decimalSep="
-					+ (decimalSep == '\0' ? "none" : "'" + decimalSep + "'") + ", fractionDigits=" + minFractionDigits
-					+ '}';
+ @Override
+ public String toString() {
+ 	if (minFractionDigits == maxFractionDigits)
+ 		return "DeduceFormat{" + "forceSign=" + forceSign + ", groupingSep="
+ 				+ (groupingSep == '\0' ? "none" : "'" + groupingSep + "'") + ", decimalSep="
+ 				+ (decimalSep == '\0' ? "none" : "'" + decimalSep + "'") + ", fractionDigits=" + minFractionDigits
+ 				+ '}';
 
-		return "DeduceFormat{" + "forceSign=" + forceSign + ", groupingSep="
-				+ (groupingSep == '\0' ? "none" : "'" + groupingSep + "'") + ", decimalSep="
-				+ (decimalSep == '\0' ? "none" : "'" + decimalSep + "'") + ", minFractionDigits=" + minFractionDigits
-				+ ", maxFractionDigits=" + maxFractionDigits + '}';
-	}
+ 	return "DeduceFormat{" + "forceSign=" + forceSign + ", groupingSep="
+ 			+ (groupingSep == '\0' ? "none" : "'" + groupingSep + "'") + ", decimalSep="
+ 			+ (decimalSep == '\0' ? "none" : "'" + decimalSep + "''") + ", minFractionDigits=" + minFractionDigits
+ 			+ ", maxFractionDigits=" + maxFractionDigits + '}';
+ }
 
 }
