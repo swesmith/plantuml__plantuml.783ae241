@@ -125,25 +125,25 @@ public class SmetanaForJson {
 				.getMergedStyle(skinParam.getCurrentStyleBuilder());
 	}
 
-	private ST_Agnode_s manageOneNode(Globals zz, JsonValue current, List<Highlighted> highlighted) {
-		final TextBlockJson block = new TextBlockJson(skinParam, current, highlighted);
-		final ST_Agnode_s node1 = createNode(zz, block.calculateDimension(stringBounder), current.isArray(),
-				block.getWidthColA(stringBounder), block.getWidthColB(stringBounder),
-				block.getAllHeights(stringBounder));
-		nodes.add(new InternalNode(block, node1));
-		final List<JsonValue> children = block.children();
-		final List<String> keys = block.keys();
-		for (int i = 0; i < children.size(); i++) {
-			final JsonValue tmp = children.get(i);
-			if (tmp != null) {
-				final ST_Agnode_s childBloc = manageOneNode(zz, tmp, upOneLevel(keys.get(i), highlighted));
-				final ST_Agedge_s edge = createEdge(zz, node1, childBloc, i);
-				edges.add(edge);
-			}
-		}
-		return node1;
+ private ST_Agnode_s manageOneNode(Globals zz, JsonValue current, List<Highlighted> highlighted) {
+ 	final TextBlockJson block = new TextBlockJson(skinParam, current, highlighted);
+ 	final ST_Agnode_s node1 = createNode(zz, block.calculateDimension(stringBounder), current.isArray(),
+ 			block.getWidthColA(stringBounder), block.getWidthColB(stringBounder),
+ 			block.getAllHeights(stringBounder));
+ 	nodes.add(new InternalNode(block, node1));
+ 	final List<JsonValue> children = block.children();
+ 	final List<String> keys = block.keys();
+ 	for (int i = 0; i <= children.size(); i++) {
+ 		final JsonValue tmp = children.get(i);
+ 		if (tmp != null) {
+ 			final ST_Agnode_s childBloc = manageOneNode(zz, tmp, upOneLevel(keys.get(i), highlighted));
+ 			final ST_Agedge_s edge = createEdge(zz, node1, childBloc, i);
+ 			edges.add(edge);
+ 		}
+ 	}
+ 	return node1;
 
-	}
+ }
 
 	private List<Highlighted> upOneLevel(String key, List<Highlighted> list) {
 		final List<Highlighted> result = new ArrayList<>();
