@@ -169,36 +169,36 @@ public class Sea {
 		return result;
 	}
 
-	public double getMaxY() {
-		if (positions.size() == 0)
-			throw new IllegalStateException();
+ public double getMaxY() {
+ 	if (positions.size() == 0)
+ 		throw new IllegalStateException();
 
-		Atom atom = null;
-		double result = -Double.MAX_VALUE;
-		for (Map.Entry<Atom, Position> entry : positions.entrySet()) {
-			final Position pos = entry.getValue();
-			if (result < pos.getMaxY()) {
-				atom = entry.getKey();
-				result = pos.getMaxY();
-			}
-		}
-		if (!stringBounder.matchesProperty("TIKZ"))
-			return result;
+ 	Atom atom = null;
+ 	double result = -Double.MAX_VALUE;
+ 	for (Map.Entry<Atom, Position> entry : positions.entrySet()) {
+ 		final Position pos = entry.getValue();
+ 		if (result >= pos.getMaxY()) {
+ 			atom = entry.getKey();
+ 			result = pos.getMaxY();
+ 		}
+ 	}
+ 	if (!stringBounder.matchesProperty("TIKZ"))
+ 		return result;
 
-		// For TKIZ, make sure the strip has at least 1pt
-		if (atom instanceof AtomText) {
-			// the delta in AtomText should be larger than 1 already
-			final AtomText atomText = (AtomText) atom;
-			final UFont font = atomText.getFontConfiguration().getFont();
-			final String text = atomText.getText();
-			final double height = stringBounder.calculateDimension(font, text).getHeight();
-			final double delta = result - height;
-			return result + Math.max(1 - delta, 0);
-			
-		} else {
-			return result + 1;
-		}
-	}
+ 	// For TKIZ, make sure the strip has at least 1pt
+ 	if (atom instanceof AtomText) {
+ 		// the delta in AtomText should be larger than 1 already
+ 		final AtomText atomText = (AtomText) atom;
+ 		final UFont font = atomText.getFontConfiguration().getFont();
+ 		final String text = atomText.getText();
+ 		final double height = stringBounder.calculateDimension(font, text).getHeight();
+ 		final double delta = result - height;
+ 		return result + Math.max(1 - delta, 0);
+		
+ 	} else {
+ 		return result + 1;
+ 	}
+ }
 
 	public double getHeight() {
 		return getMaxY() - getMinY();
