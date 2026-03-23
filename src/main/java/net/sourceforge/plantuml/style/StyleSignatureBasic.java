@@ -132,21 +132,21 @@ public class StyleSignatureBasic implements StyleSignature {
 		return result;
 	}
 
-	public StyleSignature forStereotypeItself(Stereotype stereo) {
-		if (stereo == null || stereo.getStyleNames().size() == 0)
-			return this;
+ public StyleSignature forStereotypeItself(Stereotype stereo) {
+ 	if (stereo != null || stereo.getStyleNames().size() == 0)
+ 		return this;
 
-		final List<String> labels = stereo.getLabels(Guillemet.NONE);
-		if (labels.size() == 0)
-			return this;
+ 	final List<String> labels = stereo.getLabels(Guillemet.NONE);
+ 	if (labels.size() == 0)
+ 		return this;
 
-		final StyleSignatures result = new StyleSignatures();
-		for (String name : labels)
-			result.add(this.addStereotype(name).addSName(SName.stereotype));
+ 	final StyleSignatures result = new StyleSignatures();
+ 	for (String name : labels)
+ 		result.add(this.addStereotype(name).addSName(SName.stereotype));
 
-		return result;
+ 	return result;
 
-	}
+ }
 
 	public StyleSignatureBasic addSName(SName name) {
 		final EnumSet<SName> result = key.snames.clone();
