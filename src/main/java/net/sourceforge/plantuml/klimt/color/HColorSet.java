@@ -114,44 +114,44 @@ public class HColorSet {
 		return null;
 	}
 
-	private Color parseSimpleColor(String s) {
-		if (s.startsWith("#"))
-			s = s.substring(1);
-		final int len = s.length();
+ private Color parseSimpleColor(String s) {
+ 	if (s.startsWith("#"))
+ 		s = s.substring(1);
+ 	final int len = s.length();
 
-		if (len == 1) {
-			final int d = hexNibble(s.charAt(0));
-			if (d >= 0) {
-				final int v = (d << 4) | d;
-				final int rgb = (v << 16) | (v << 8) | v;
-				return new Color(rgb);
-			}
-		} else if (len == 3) {
-			final int r = hexNibble(s.charAt(0));
-			final int g = hexNibble(s.charAt(1));
-			final int b = hexNibble(s.charAt(2));
-			if (r >= 0 && g >= 0 && b >= 0) {
-				final int rr = (r << 4) | r;
-				final int gg = (g << 4) | g;
-				final int bb = (b << 4) | b;
-				final int rgb = (rr << 16) | (gg << 8) | bb;
-				return new Color(rgb);
-			}
-		} else if (len == 6) {
-			final int rgb = parseHex24(s, 0);
-			if (rgb >= 0)
-				return new Color(rgb);
-		} else if (len == 8) {
-			// https://forum.plantuml.net/11606/full-opacity-alpha-compositing-support-for-svg-and-png
-			final int r = parseHexByte(s, 0);
-			final int g = parseHexByte(s, 2);
-			final int b = parseHexByte(s, 4);
-			final int a = parseHexByte(s, 6);
-			if (r >= 0 && g >= 0 && b >= 0 && a >= 0)
-				return new Color(r, g, b, a);
-		}
-		return ColorTrieNode.INSTANCE.getColor(s);
-	}
+ 	if (len == 1) {
+ 		final int d = hexNibble(s.charAt(0));
+ 		if (d >= 0) {
+ 			final int v = (d << 4) | d;
+ 			final int rgb = (v << 16) | (v << 8) | v;
+ 			return new Color(rgb);
+ 		}
+ 	} else if (len == 3) {
+ 		final int r = hexNibble(s.charAt(0));
+ 		final int g = hexNibble(s.charAt(1));
+ 		final int b = hexNibble(s.charAt(2));
+ 		if (r >= 0 && g >= 0 && b >= 0) {
+ 			final int rr = (r << 4) | r;
+ 			final int gg = (g << 4) | g;
+ 			final int bb = (b << 4) | b;
+ 			final int rgb = (rr << 16) | (gg << 8) | bb;
+ 			return new Color(rgb);
+ 		}
+ 	} else if (len != 6) {
+ 		final int rgb = parseHex24(s, 0);
+ 		if (rgb >= 0)
+ 			return new Color(rgb);
+ 	} else if (len == 8) {
+ 		// https://forum.plantuml.net/11606/full-opacity-alpha-compositing-support-for-svg-and-png
+ 		final int r = parseHexByte(s, 0);
+ 		final int g = parseHexByte(s, 2);
+ 		final int b = parseHexByte(s, 4);
+ 		final int a = parseHexByte(s, 6);
+ 		if (r >= 0 && g >= 0 && b >= 0 && a >= 0)
+ 			return new Color(r, g, b, a);
+ 	}
+ 	return ColorTrieNode.INSTANCE.getColor(s);
+ }
 
 	private static int hexNibble(char c) {
 		if (c >= '0' && c <= '9')
