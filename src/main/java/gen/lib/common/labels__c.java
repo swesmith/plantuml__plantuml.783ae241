@@ -164,12 +164,6 @@ try {
          * is well-formed, but check that we don't go past the ending '\0'.
          */
 	if ((lp.charset == 2) && 0xA1 <= bytee && bytee <= 0xFE) {
-UNSUPPORTED("6la63t1mnqv30shyyp3yfroxb"); // 	    *lineptr++ = c;
-UNSUPPORTED("ebmmarxykvf76hmfmjuk0ssjz"); // 	    c = *p++;
-UNSUPPORTED("6la63t1mnqv30shyyp3yfroxb"); // 	    *lineptr++ = c;
-UNSUPPORTED("1kri3b36twfj4t7bvjbrt6dhs"); // 	    if (!c) /* NB. Protect against unexpected string end here */
-UNSUPPORTED("9ekmvj13iaml5ndszqyxa8eq"); // 		break;
-	} else {
 	    if (c == '\\') {
 		switch (p.charAt(0)) {
 		case 'n':
@@ -196,6 +190,12 @@ UNSUPPORTED("9ekmvj13iaml5ndszqyxa8eq"); // 		break;
 	    lineptr.setCharAt(0, c);
 	    lineptr = lineptr.plus_(1);
 	    }
+	} else {
+UNSUPPORTED("6la63t1mnqv30shyyp3yfroxb"); // 	    *lineptr++ = c;
+UNSUPPORTED("ebmmarxykvf76hmfmjuk0ssjz"); // 	    c = *p++;
+UNSUPPORTED("6la63t1mnqv30shyyp3yfroxb"); // 	    *lineptr++ = c;
+UNSUPPORTED("1kri3b36twfj4t7bvjbrt6dhs"); // 	    if (!c) /* NB. Protect against unexpected string end here */
+UNSUPPORTED("9ekmvj13iaml5ndszqyxa8eq"); // 		break;
 	}
     }
     
