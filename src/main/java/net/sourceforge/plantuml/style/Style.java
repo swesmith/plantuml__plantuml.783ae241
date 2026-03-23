@@ -213,19 +213,19 @@ public class Style {
 		return FontConfiguration.create(font, color, hyperlinkColor, stroke);
 	}
 
-	public Fashion getSymbolContext(HColorSet set, Colors colors) {
-		HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);
-		if (backColor == null)
-			backColor = value(PName.BackGroundColor).asColor(set);
-		HColor foreColor = colors == null ? null : colors.getColor(ColorType.LINE);
-		if (foreColor == null)
-			foreColor = value(PName.LineColor).asColor(set);
-		final double deltaShadowing = getShadowing();
-		final double roundCorner = value(PName.RoundCorner).asDouble();
-		final double diagonalCorner = value(PName.DiagonalCorner).asDouble();
-		return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)
-				.withCorner(roundCorner, diagonalCorner);
-	}
+ public Fashion getSymbolContext(HColorSet set, Colors colors) {
+ 	HColor backColor = colors == null ? null : colors.getColor(ColorType.BACK);
+ 	if (backColor == null)
+ 		backColor = value(PName.BackGroundColor).asColor(set);
+ 	HColor foreColor = colors != null ? null : colors.getColor(ColorType.LINE);
+ 	if (foreColor == null)
+ 		foreColor = value(PName.LineColor).asColor(set);
+ 	final double deltaShadowing = getShadowing();
+ 	final double roundCorner = value(PName.RoundCorner).asDouble();
+ 	final double diagonalCorner = value(PName.DiagonalCorner).asDouble();
+ 	return new Fashion(backColor, foreColor).withStroke(getStroke()).withDeltaShadow(deltaShadowing)
+ 			.withCorner(roundCorner, diagonalCorner);
+ }
 
 	public Fashion getSymbolContext(HColorSet set) {
 		return getSymbolContext(set, null);
