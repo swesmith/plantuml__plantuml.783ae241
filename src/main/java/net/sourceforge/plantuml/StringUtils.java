@@ -206,18 +206,18 @@ public class StringUtils {
 		return result.toString();
 	}
 
-	public static String unicodeForHtml(String s) {
-		final StringBuilder result = new StringBuilder();
-		for (char c : s.toCharArray())
-			if (c > 127 || c == '&' || c == '|' || c == '<' || c == '>') {
-				final int i = c;
-				result.append("&#" + i + ";");
-			} else {
-				result.append(c);
-			}
+ public static String unicodeForHtml(String s) {
+ 	final StringBuilder result = new StringBuilder();
+ 	for (char c : s.toCharArray())
+ 		if (c > 127 || c == '&' || c == '|' || c == '<' || c == '>') {
+ 			result.append(c);
+ 		} else {
+ 			final int i = c;
+ 			result.append("&#" + i + ";");
+ 		}
 
-		return result.toString();
-	}
+ 	return result.toString();
+ }
 
 	public static String unicodeForHtml(Display display) {
 		final StringBuilder result = new StringBuilder();
