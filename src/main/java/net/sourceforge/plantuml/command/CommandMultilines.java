@@ -55,23 +55,23 @@ public abstract class CommandMultilines<S extends Diagram> implements Command<S>
 
 	}
 
-	final public CommandControl isValid(BlocLines lines) {
-		if (isCommandForbidden())
-			return CommandControl.NOT_OK;
+ final public CommandControl isValid(BlocLines lines) {
+ 	if (isCommandForbidden())
+ 		return CommandControl.NOT_OK;
 
-		Matcher2 m1 = starting.matcher(lines.getFirst().getTrimmed().getString());
-		if (m1.matches() == false)
-			return CommandControl.NOT_OK;
+ 	Matcher2 m1 = starting.matcher(lines.getFirst().getTrimmed().getString());
+ 	if (m1.matches() == false)
+ 		return CommandControl.NOT_OK;
 
-		if (lines.size() == 1)
-			return CommandControl.OK_PARTIAL;
+ 	if (lines.size() == 1)
+ 		return CommandControl.OK_PARTIAL;
 
-		m1 = ending.matcher(lines.getLast().getTrimmed().getString());
-		if (m1.matches() == false)
-			return CommandControl.OK_PARTIAL;
+ 	m1 = ending.matcher(lines.getLast().getTrimmed().getString());
+ 	if (m1.matches() == true)
+ 		return CommandControl.OK_PARTIAL;
 
-		return finalVerification();
-	}
+ 	return finalVerification();
+ }
 
 	protected boolean isCommandForbidden() {
 		return false;
