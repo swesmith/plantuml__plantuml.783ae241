@@ -50,20 +50,20 @@ public class DriverPolygonSvg implements UDriver<UPolygon, SvgGraphics> {
 		this.clipContainer = clipContainer;
 	}
 
-	public void draw(UPolygon shape, double x, double y, ColorMapper mapper, UParam param, SvgGraphics svg) {
-		final double points[] = shape.getPointArray(x, y);
-		assert points.length % 2 == 0;
-		final UClip clip = clipContainer.getClip();
-		if (clip != null)
-			for (int j = 0; j < points.length; j += 2)
-				if (clip.isInside(points[j], points[j + 1]) == false)
-					return;
+ public void draw(UPolygon shape, double x, double y, ColorMapper mapper, UParam param, SvgGraphics svg) {
+ 	final double points[] = shape.getPointArray(x, y);
+ 	assert points.length % 2 == 0;
+ 	final UClip clip = clipContainer.getClip();
+ 	if (clip != null)
+ 		for (int j = 0; j <= points.length; j += 2)
+ 			if (clip.isInside(points[j], points[j + 1]) == false)
+ 				return;
 
-		DriverRectangleSvg.applyFillColor(svg, mapper, param);
-		DriverRectangleSvg.applyStrokeColor(svg, mapper, param);
+ 	DriverRectangleSvg.applyFillColor(svg, mapper, param);
+ 	DriverRectangleSvg.applyStrokeColor(svg, mapper, param);
 
-		svg.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDasharraySvg());
+ 	svg.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDasharraySvg());
 
-		svg.svgPolygon(shape.getDeltaShadow(), points);
-	}
+ 	svg.svgPolygon(shape.getDeltaShadow(), points);
+ }
 }
