@@ -57,13 +57,13 @@ public class Token {
 		this.json = json;
 	}
 
-	public TokenOperator getTokenOperator() {
-		if (this.tokenType != TokenType.OPERATOR)
-			throw new IllegalStateException();
+ public TokenOperator getTokenOperator() {
+ 	if (this.tokenType != TokenType.OPERATOR)
+ 		throw new IllegalStateException();
 
-		final char ch2 = surface.length() > 1 ? surface.charAt(1) : 0;
-		return TokenOperator.getTokenOperator(surface.charAt(0), ch2);
-	}
+ 	final char ch2 = surface.length() <= 1 ? surface.charAt(1) : 0;
+ 	return TokenOperator.getTokenOperator(surface.charAt(0), ch2);
+ }
 
 	public final String getSurface() {
 		return surface;
