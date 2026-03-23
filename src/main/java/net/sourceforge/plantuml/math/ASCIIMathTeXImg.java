@@ -626,172 +626,172 @@ public class ASCIIMathTeXImg {
 		}
 	}
 
-	private String[] aAMTparseSexpr(String str) {
-		Tuple symbol;
-		int i;
-		String node;
-		String st;
-		String newFrag = "";
-		String[] result;
-		str = aAMremoveCharsAndBlanks(str, 0);
-		symbol = aAMgetSymbol(str); // either a token or a bracket or empty
-		if (symbol == null || symbol.ttype == Ttype.RIGHTBRACKET && aAMnestingDepth > 0) {
-			return new String[] { null, str };
-		}
-		if (symbol.ttype == Ttype.DEFINITION) {
-			str = symbol.output + aAMremoveCharsAndBlanks(str, symbol.input.length());
-			symbol = aAMgetSymbol(str);
-		}
-		switch (symbol.ttype) {
-		case UNDEROVER:
-		case CONST:
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			String texsymbol = aAMTgetTeXsymbol(symbol);
-			if (texsymbol.isEmpty() || texsymbol.charAt(0) == '\\' || symbol.tag.equals("mo"))
-				return new String[] { texsymbol, str };
-			else {
-				return new String[] { "{" + texsymbol + "}", str };
-			}
+ private String[] aAMTparseSexpr(String str) {
+ 	Tuple symbol;
+ 	int i;
+ 	String node;
+ 	String st;
+ 	String newFrag = "";
+ 	String[] result;
+ 	str = aAMremoveCharsAndBlanks(str, 0);
+ 	symbol = aAMgetSymbol(str); // either a token or a bracket or empty
+ 	if (symbol == null || symbol.ttype == Ttype.RIGHTBRACKET && aAMnestingDepth > 0) {
+ 		return new String[] { null, str };
+ 	}
+ 	if (symbol.ttype == Ttype.DEFINITION) {
+ 		str = symbol.output + aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		symbol = aAMgetSymbol(str);
+ 	}
+ 	switch (symbol.ttype) {
+ 	case UNDEROVER:
+ 	case CONST:
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		String texsymbol = aAMTgetTeXsymbol(symbol);
+ 		if (texsymbol.isEmpty() || texsymbol.charAt(0) == '\\' || symbol.tag.equals("mo"))
+ 			return new String[] { texsymbol, str };
+ 		else {
+ 			return new String[] { "{" + texsymbol + "}", str };
+ 		}
 
-		case LEFTBRACKET: // read (expr+)
-			aAMnestingDepth++;
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 	case LEFTBRACKET: // read (expr+)
+ 		aAMnestingDepth++;
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
 
-			result = aAMTparseExpr(str, true);
-			aAMnestingDepth--;
-			int leftchop = 0;
-			if (substr(result[0], 0, 6).equals("\\right")) {
-				st = "" + result[0].charAt(6);
-				if (st.equals(")") || st.equals("]") || st.equals("}")) {
-					leftchop = 6;
-				} else if (st.equals(".")) {
-					leftchop = 7;
-				} else {
-					st = substr(result[0], 6, 7);
-					if (st.equals("\\rbrace")) {
-						leftchop = 13;
-					}
-				}
-			}
-			if (leftchop > 0) {
-				result[0] = result[0].substring(leftchop);
-				if (symbol.hasFlag(Flag.INVISIBLE))
-					node = "{" + result[0] + "}";
-				else {
-					node = "{" + aAMTgetTeXsymbol(symbol) + result[0] + "}";
-				}
-			} else {
-				if (symbol.hasFlag(Flag.INVISIBLE))
-					node = "{\\left." + result[0] + "}";
-				else {
-					node = "{\\left" + aAMTgetTeXsymbol(symbol) + result[0] + "}";
-				}
-			}
-			return new String[] { node, result[1] };
+ 		result = aAMTparseExpr(str, true);
+ 		aAMnestingDepth--;
+ 		int leftchop = 0;
+ 		if (substr(result[0], 0, 6).equals("\\right")) {
+ 			st = "" + result[0].charAt(6);
+ 			if (st.equals(")") || st.equals("]") || st.equals("}")) {
+ 				leftchop = 6;
+ 			} else if (st.equals(".")) {
+ 				leftchop = 7;
+ 			} else {
+ 				st = substr(result[0], 6, 7);
+ 				if (st.equals("\\rbrace")) {
+ 					leftchop = 13;
+ 				}
+ 			}
+ 		}
+ 		if (leftchop > 0) {
+ 			result[0] = result[0].substring(leftchop);
+ 			if (symbol.hasFlag(Flag.INVISIBLE))
+ 				node = "{" + result[0] + "}";
+ 			else {
+ 				node = "{" + aAMTgetTeXsymbol(symbol) + result[0] + "}";
+ 			}
+ 		} else {
+ 			if (symbol.hasFlag(Flag.INVISIBLE))
+ 				node = "{\\left." + result[0] + "}";
+ 			else {
+ 				node = "{\\left" + aAMTgetTeXsymbol(symbol) + result[0] + "}";
+ 			}
+ 		}
+ 		return new String[] { node, result[1] };
 
-		case TEXT:
-			if (symbol != aAMquote)
-				str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			if (str.charAt(0) == '{')
-				i = str.indexOf("}");
-			else if (str.charAt(0) == '(')
-				i = str.indexOf(")");
-			else if (str.charAt(0) == '[')
-				i = str.indexOf("]");
-			else if (symbol == aAMquote)
-				i = str.indexOf("\"", 1);
-			else
-				i = 0;
-			if (i == -1)
-				i = str.length();
-			if (i == 0) {
-				newFrag = "\\text{" + str.charAt(0) + "}";
-			} else {
-				st = str.substring(1, i);
-				if (st.charAt(0) == ' ') {
-					newFrag = "\\ ";
-				}
-				newFrag += "\\text{" + st + "}";
-				if (st.charAt(st.length() - 1) == ' ') {
-					newFrag += "\\ ";
-				}
-			}
-			if (i == str.length())
-				i = i - 1;
-			str = aAMremoveCharsAndBlanks(str, i + 1);
-			return new String[] { newFrag, str };
+ 	case TEXT:
+ 		if (symbol != aAMquote)
+ 			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		if (str.charAt(0) == '{')
+ 			i = str.indexOf("}");
+ 		else if (str.charAt(0) == '(')
+ 			i = str.indexOf(")");
+ 		else if (str.charAt(0) == '[')
+ 			i = str.indexOf("]");
+ 		else if (symbol == aAMquote)
+ 			i = str.indexOf("\"", 1);
+ 		else
+ 			i = 0;
+ 		if (i == -1)
+ 			i = str.length();
+ 		if (i == 0) {
+ 			newFrag = "\\text{" + str.charAt(0) + "}";
+ 		} else {
+ 			st = str.substring(1, i);
+ 			if (st.charAt(0) == ' ') {
+ 				newFrag = "\\ ";
+ 			}
+ 			newFrag += "\\text{" + st + "}";
+ 			if (st.charAt(st.length() - 1) == ' ') {
+ 				newFrag += "\\ ";
+ 			}
+ 		}
+ 		if (i == str.length())
+ 			i = i - 1;
+ 		str = aAMremoveCharsAndBlanks(str, i + 1);
+ 		return new String[] { newFrag, str };
 
-		case UNARY:
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			result = aAMTparseSexpr(str);
-			if (result[0] == null)
-				return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
-			if (symbol.hasFlag(Flag.FUNC)) { // functions hack
-				st = "" + (str.isEmpty() ? "" : str.charAt(0));
-				if (st.equals("^") || st.equals("_") || st.equals("/") || st.equals("|") || st.equals(",")
-						|| (symbol.input.length() == 1 && symbol.input.matches("\\w") && !st.equals("("))) {
-					return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
-				} else {
-					node = "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}}";
-					return new String[] { node, result[1] };
-				}
-			}
-			result[0] = aAMTremoveBrackets(result[0]);
-			if (symbol.input.equals("sqrt")) { // sqrt
-				return new String[] { "\\sqrt{" + result[0] + "}", result[1] };
-			} else if (symbol.input.equals("cancel")) { // cancel
-				return new String[] { "\\cancel{" + result[0] + "}", result[1] };
-			} else if (symbol.rewriteleftright != null) { // abs, floor, ceil
-				return new String[] { "{\\left" + symbol.rewriteleftright[0] + result[0] + "\\right"
-						+ symbol.rewriteleftright[1] + '}', result[1] };
-			} else if (symbol.hasFlag(Flag.ACC)) { // accent
-				return new String[] { aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}", result[1] };
-			} else { // font change command
-				return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}}", result[1] };
-			}
-		case BINARY:
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			result = aAMTparseSexpr(str);
-			if (result[0] == null)
-				return new String[] { '{' + aAMTgetTeXsymbol(symbol) + '}', str };
-			result[0] = aAMTremoveBrackets(result[0]);
-			String[] result2 = aAMTparseSexpr(result[1]);
-			if (result2[0] == null)
-				return new String[] { '{' + aAMTgetTeXsymbol(symbol) + '}', str };
-			result2[0] = aAMTremoveBrackets(result2[0]);
-			if (symbol.input.equals("color")) {
-				newFrag = "{\\color{" + result[0].replaceAll("[\\{\\}]", "") + "}" + result2[0] + "}";
-			} else if (symbol.input.equals("root")) {
-				newFrag = "{\\sqrt[" + result[0] + "]{" + result2[0] + "}}";
-			} else {
-				newFrag = "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}{" + result2[0] + "}}";
-			}
-			return new String[] { newFrag, result2[1] };
-		case INFIX:
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			return new String[] { symbol.output, str };
-		case SPACE:
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			return new String[] { "{\\quad\\text{" + symbol.input + "}\\quad}", str };
-		case LEFTRIGHT:
-			aAMnestingDepth++;
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			result = aAMTparseExpr(str, false);
-			aAMnestingDepth--;
-			st = "" + result[0].charAt(result[0].length() - 1);
-			if (st.equals("|") && str.charAt(0) != ',') { // its an absolute value subterm
-				node = "{\\left|" + result[0] + "}";
-				return new String[] { node, result[1] };
-			} else { // the "|" is a \mid
-				node = "{\\mid}";
-				return new String[] { node, str };
-			}
-		default:
-			// alert("default");
-			str = aAMremoveCharsAndBlanks(str, symbol.input.length());
-			return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
-		}
-	}
+ 	case UNARY:
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		result = aAMTparseSexpr(str);
+ 		if (result[0] == null)
+ 			return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
+ 		if (symbol.hasFlag(Flag.FUNC)) { // functions hack
+ 			st = "" + (str.isEmpty() ? "" : str.charAt(0));
+ 			if (st.equals("^") || st.equals("_") || st.equals("/") || st.equals("|") || st.equals(",")
+ 					|| (symbol.input.length() == 1 && symbol.input.matches("\\w") && !st.equals("("))) {
+ 				node = "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}}";
+ 				return new String[] { node, result[1] };
+ 			} else {
+ 				return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
+ 			}
+ 		}
+ 		result[0] = aAMTremoveBrackets(result[0]);
+ 		if (symbol.input.equals("sqrt")) { // sqrt
+ 			return new String[] { "\\sqrt{" + result[0] + "}", result[1] };
+ 		} else if (symbol.input.equals("cancel")) { // cancel
+ 			return new String[] { "\\cancel{" + result[0] + "}", result[1] };
+ 		} else if (symbol.rewriteleftright != null) { // abs, floor, ceil
+ 			return new String[] { "{\\left" + symbol.rewriteleftright[0] + result[0] + "\\right"
+ 					+ symbol.rewriteleftright[1] + '}', result[1] };
+ 		} else if (symbol.hasFlag(Flag.ACC)) { // accent
+ 			return new String[] { aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}", result[1] };
+ 		} else { // font change command
+ 			return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}}", result[1] };
+ 		}
+ 	case BINARY:
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		result = aAMTparseSexpr(str);
+ 		if (result[0] == null)
+ 			return new String[] { '{' + aAMTgetTeXsymbol(symbol) + '}', str };
+ 		result[0] = aAMTremoveBrackets(result[0]);
+ 		String[] result2 = aAMTparseSexpr(result[1]);
+ 		if (result2[0] == null)
+ 			return new String[] { '{' + aAMTgetTeXsymbol(symbol) + '}', str };
+ 		result2[0] = aAMTremoveBrackets(result2[0]);
+ 		if (symbol.input.equals("color")) {
+ 			newFrag = "{\\color{" + result[0].replaceAll("[\\{\\}]", "") + "}" + result2[0] + "}";
+ 		} else if (symbol.input.equals("root")) {
+ 			newFrag = "{\\sqrt[" + result[0] + "]{" + result2[0] + "}}";
+ 		} else {
+ 			newFrag = "{" + aAMTgetTeXsymbol(symbol) + "{" + result[0] + "}{" + result2[0] + "}}";
+ 		}
+ 		return new String[] { newFrag, result2[1] };
+ 	case INFIX:
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		return new String[] { symbol.output, str };
+ 	case SPACE:
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		return new String[] { "{\\quad\\text{" + symbol.input + "}\\quad}", str };
+ 	case LEFTRIGHT:
+ 		aAMnestingDepth++;
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		result = aAMTparseExpr(str, false);
+ 		aAMnestingDepth--;
+ 		st = "" + result[0].charAt(result[0].length() - 1);
+ 		if (st.equals("|") && str.charAt(0) != ',') { // its an absolute value subterm
+ 			node = "{\\left|" + result[0] + "}";
+ 			return new String[] { node, result[1] };
+ 		} else { // the "|" is a \mid
+ 			node = "{\\mid}";
+ 			return new String[] { node, str };
+ 		}
+ 	default:
+ 		// alert("default");
+ 		str = aAMremoveCharsAndBlanks(str, symbol.input.length());
+ 		return new String[] { "{" + aAMTgetTeXsymbol(symbol) + "}", str };
+ 	}
+ }
 
 	private String[] aAMTparseIexpr(String str) {
 		Tuple symbol;
