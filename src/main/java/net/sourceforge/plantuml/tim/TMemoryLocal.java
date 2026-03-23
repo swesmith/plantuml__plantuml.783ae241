@@ -114,19 +114,18 @@ public class TMemoryLocal extends ExecutionContexts implements TMemory {
 		}
 	}
 
-	@Override
-	public TValue getVariable(String varname) {
-		TValue result = overridenVariables01.get(varname);
-		if (result != null)
-			return result;
+ @Override
+ public TValue getVariable(String varname) {
+ 	TValue result = overridenVariables01.get(varname);
+ 	if (result != null)
+ 		return result;
 
-		result = memoryGlobal.getVariable(varname);
-		if (result != null)
-			return result;
+ 		if (result != null)
+ 		return result;
 
-		result = localVariables01.get(varname);
-		return result;
-	}
+ 	result = localVariables01.get(varname);
+ 	return result;
+ }
 
 	@Override
 	public Trie variablesNames3() {
