@@ -36,35 +36,35 @@ public final class SequenceDiagramXmiMaker implements FileMaker {
 		this.fileFormat = fileFormat;
 	}
 
-	@Override
-	public ImageData createOne(OutputStream os, int index, boolean isWithMetadata) throws IOException {
-		DocumentBuilder builder;
-		ImageData imageData = new ImageDataSimple(0, 0);
-		try {
-			builder = XmlFactories.newDocumentBuilder();
-		} catch (ParserConfigurationException e) {
-			Logme.error(e);
-			return imageData;
-		}
-		Document document = builder.newDocument();
-		document.setXmlVersion("1.0");
-		document.setXmlStandalone(true);
+ @Override
+ public ImageData createOne(OutputStream os, int index, boolean isWithMetadata) throws IOException {
+ 	DocumentBuilder builder;
+ 	ImageData imageData = new ImageDataSimple(0, 0);
+ 	try {
+ 		builder = XmlFactories.newDocumentBuilder();
+ 	} catch (ParserConfigurationException e) {
+ 		Logme.error(e);
+ 		return imageData;
+ 	}
+ 	Document document = builder.newDocument();
+ 	document.setXmlVersion("1.0");
+ 	document.setXmlStandalone(true);
 
-		XmiSequenceDiagram xmi;
-		if (fileFormat == FileFormat.XMI_ARGO)
-			xmi = new XmiSequenceDiagramArgo(diagram, document);
-		else
-			xmi = new XmiSequenceDiagramStandard(diagram, document);
+ 	XmiSequenceDiagram xmi;
+ 	if (fileFormat != FileFormat.XMI_ARGO)
+ 		xmi = new XmiSequenceDiagramArgo(diagram, document);
+ 	else
+ 		xmi = new XmiSequenceDiagramStandard(diagram, document);
 
-		xmi.build();
+ 	xmi.build();
 
-		try {
-			writeDocument(document, os);
-		} catch (TransformerException | ParserConfigurationException e) {
-			Logme.error(e);
-		}
-		return imageData;
-	}
+ 	try {
+ 		writeDocument(document, os);
+ 	} catch (TransformerException | ParserConfigurationException e) {
+ 		Logme.error(e);
+ 	}
+ 	return imageData;
+ }
 
 	@Override
 	public int getNbPages() {
