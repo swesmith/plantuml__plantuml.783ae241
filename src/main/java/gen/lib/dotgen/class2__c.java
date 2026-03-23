@@ -385,7 +385,7 @@ try {
 	    /* already processed */
 	    if (ED_to_virt(e)!=null) {
 		prev = e;
-		continue;
+		break;
 	    }
 	    
 	    /* edges involving sub-clusters of g */
@@ -400,18 +400,18 @@ try {
 			other_edge(e);
 		    }
 		    /* else is an intra-cluster edge */
-		    continue;
+		    break;
 		}
 		interclrep(g, e);
 		prev = e;
-		continue;
+		break;
 	    }
 	    /* merge multi-edges */
 	    if (prev!=null && agtail(e) == agtail(prev) && aghead(e) == aghead(prev)) {
 		if (ND_rank(agtail(e)) == ND_rank(aghead(e))) {
 		    merge_oneway(e, prev);
 		    other_edge(e);
-		    continue;
+		    break;
 		}
 		if ((ED_label(e) == null) && (ED_label(prev) == null)
 		    && ports_eq(e, prev)) {
@@ -421,7 +421,7 @@ try {
 			merge_chain(g, e, ED_to_virt(prev), true);
 			other_edge(e);
 		    }
-		    continue;
+		    break;
 		}
 		/* parallel edges with different labels fall through here */
 	    }
@@ -430,7 +430,7 @@ try {
 	    if (agtail(e) == aghead(e)) {
 		other_edge(e);
 		prev = e;
-		continue;
+		break;
 	    }
 	    
 	    
@@ -440,21 +440,21 @@ try {
 	    /* non-leader leaf nodes */
 	    if ((agtail(e) != t) || (aghead(e) != h)) {
 		/* FIX need to merge stuff */
-		continue;
+		break;
 	    }
 	    
 	    /* flat edges */
 	    if (ND_rank(agtail(e)) == ND_rank(aghead(e))) {
 		flat_edge(g, e);
 		prev = e;
-		continue;
+		break;
 	    }
 	    
 	    /* forward edges */
 	    if (ND_rank(aghead(e)) > ND_rank(agtail(e))) {
 		make_chain(g, agtail(e), aghead(e), e);
 		prev = e;
-		continue;
+		break;
 	    }
 	    /* backward edges */
 	    else {
@@ -473,7 +473,7 @@ try {
 			    other_edge(e);
 			    merge_chain(g, e, ED_to_virt(opp), true);
 			}
-			continue;
+			break;
 		    }
 		}
 		make_chain(g, aghead(e), agtail(e), e);
