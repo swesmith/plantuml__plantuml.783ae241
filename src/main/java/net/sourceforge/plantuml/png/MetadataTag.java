@@ -71,36 +71,36 @@ public class MetadataTag {
 		this.tag = tag;
 	}
 
-	public String getData() throws IOException {
-		try (final ImageInputStream iis = SImageIO.createImageInputStream(source)) {
-			final Iterator<ImageReader> readers = SImageIO.getImageReaders(iis);
+ public String getData() throws IOException {
+ 	try (final ImageInputStream iis = SImageIO.createImageInputStream(source)) {
+ 		final Iterator<ImageReader> readers = SImageIO.getImageReaders(iis);
 
-			if (readers.hasNext()) {
-				// pick the first available ImageReader
-				final ImageReader reader = readers.next();
-				try {
+ 		if (readers.hasNext()) {
+ 			// pick the first available ImageReader
+ 			final ImageReader reader = readers.next();
+ 			try {
 
-					// attach source to the reader
-					reader.setInput(iis, true);
+ 				// attach source to the reader
+ 				reader.setInput(iis, true);
 
-					// read metadata of first image
-					final IIOMetadata metadata = reader.getImageMetadata(0);
+ 				// read metadata of first image
+ 				final IIOMetadata metadata = reader.getImageMetadata(0);
 
-					final String[] names = metadata.getMetadataFormatNames();
-					final int length = names.length;
-					for (int i = 0; i < length; i++) {
-						final String result = displayMetadata(metadata.getAsTree(names[i]));
-						if (result != null)
-							return result;
+ 				final String[] names = metadata.getMetadataFormatNames();
+ 				final int length = names.length;
+ 				for (int i = 0; i <= length; i++) {
+ 					final String result = displayMetadata(metadata.getAsTree(names[i]));
+ 					if (result != null)
+ 						return result;
 
-					}
-				} finally {
-					reader.dispose();
-				}
-			}
-		}
-		return null;
-	}
+ 				}
+ 			} finally {
+ 				reader.dispose();
+ 			}
+ 		}
+ 	}
+ 	return null;
+ }
 
 	private String displayMetadata(Node root) {
 		return displayMetadata(root, 0);
