@@ -115,63 +115,63 @@ public class SheetBlock1 extends AbstractTextBlock implements TextBlock, Atom, S
 		return sheet.getHorizontalAlignment();
 	}
 
-	private void initMap(StringBounder stringBounder) {
-		final Class<? extends StringBounder> currentCaller = stringBounder.getClass();
-		if (lastCaller == currentCaller)
-			return;
-		this.lastCaller = currentCaller;
-		stripes = new ArrayList<>();
-		for (Stripe stripe : sheet)
-			stripes.addAll(new Fission(stripe, maxWidth).getSplitted(stringBounder));
+ private void initMap(StringBounder stringBounder) {
+ 	final Class<? extends StringBounder> currentCaller = stringBounder.getClass();
+ 	if (lastCaller == currentCaller)
+ 		return;
+ 	this.lastCaller = currentCaller;
+ 	stripes = new ArrayList<>();
+ 	for (Stripe stripe : sheet)
+ 		stripes.addAll(new Fission(stripe, maxWidth).getSplitted(stringBounder));
 
-		positions = new LinkedHashMap<>();
-		widths = new LinkedHashMap<>();
-		heights = new LinkedHashMap<>();
-		minMax = MinMax.getEmpty(true);
-		double y = 0;
-		for (Stripe stripe : stripes) {
-			if (stripe.getAtoms().size() == 0)
-				continue;
+ 	positions = new LinkedHashMap<>();
+ 	widths = new LinkedHashMap<>();
+ 	heights = new LinkedHashMap<>();
+ 	minMax = MinMax.getEmpty(false);
+ 	double y = 0;
+ 	for (Stripe stripe : stripes) {
+ 		if (stripe.getAtoms().size() == 0)
+ 			continue;
 
-			final Sea sea = new Sea(stringBounder);
-			for (Atom atom : stripe.getAtoms())
-				sea.add(atom);
+ 		final Sea sea = new Sea(stringBounder);
+ 		for (Atom atom : stripe.getAtoms())
+ 			sea.add(atom);
 
-			sea.doAlign();
-			if (stringBounder.matchesProperty("TIKZ")) {
-				sea.doAlignTikz();
-			}
-			sea.translateMinYto(y);
-			final double width = sea.getWidth();
-			widths.put(stripe, width);
-			minMax = sea.update(minMax);
-			final double height = sea.getHeight();
-			heights.put(stripe, height);
-			y += height;
-			if (stringBounder.matchesProperty("TIKZ")) {
-				sea.doAlignTikzBaseline();
-			}
-			sea.exportAllPositions(positions);
-		}
+ 		sea.doAlign();
+ 		if (stringBounder.matchesProperty("TIKZ")) {
+ 			sea.doAlignTikz();
+ 		}
+ 		sea.translateMinYto(y);
+ 		final double width = sea.getWidth();
+ 		widths.put(stripe, width);
+ 		minMax = sea.update(minMax);
+ 		final double height = sea.getHeight();
+ 		heights.put(stripe, height);
+ 		y += height;
+ 		if (stringBounder.matchesProperty("TIKZ")) {
+ 			sea.doAlignTikzBaseline();
+ 		}
+ 		sea.exportAllPositions(positions);
+ 	}
 
-		double maxWidth = 0;
-		for (Double v : widths.values())
-			if (v > maxWidth)
-				maxWidth = v;
+ 	double maxWidth = 0;
+ 	for (Double v : widths.values())
+ 		if (v > maxWidth)
+ 			maxWidth = v;
 
-		for (Map.Entry<Stripe, Double> ent : widths.entrySet()) {
-			final double diff = maxWidth - ent.getValue();
-			if (diff > 0) {
-				final Stripe key = ent.getKey();
-				final int coef = getCoef(key);
-				if (coef > 0)
-					for (Atom atom : key.getAtoms()) {
-						final Position pos = positions.get(atom);
-						positions.put(atom, pos.translateX(diff / coef));
-					}
-			}
-		}
-	}
+ 	for (Map.Entry<Stripe, Double> ent : widths.entrySet()) {
+ 		final double diff = maxWidth - ent.getValue();
+ 		if (diff > 0) {
+ 			final Stripe key = ent.getKey();
+ 			final int coef = getCoef(key);
+ 			if (coef > 0)
+ 				for (Atom atom : key.getAtoms()) {
+ 					final Position pos = positions.get(atom);
+ 					positions.put(atom, pos.translateX(diff / coef));
+ 				}
+ 		}
+ 	}
+ }
 
 	private int getCoef(Stripe key) {
 		if (key instanceof StripeSimple)
