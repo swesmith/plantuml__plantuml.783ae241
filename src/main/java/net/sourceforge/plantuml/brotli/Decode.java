@@ -344,74 +344,74 @@ final class Decode {
 	}
 
 	// TODO: Use specialized versions for smaller tables.
-	static void readHuffmanCode(int alphabetSize, int[] table, int offset, State s) {
-		int ok = 1;
-		int simpleCodeOrSkip;
-		BitReader.readMoreInput(s);
-		// TODO: Avoid allocation.
-		int[] codeLengths = new int[alphabetSize];
-		BitReader.fillBitWindow(s);
-		simpleCodeOrSkip = BitReader.readFewBits(s, 2);
-		if (simpleCodeOrSkip == 1) { // Read symbols, codes & code lengths directly.
-			int maxBitsCounter = alphabetSize - 1;
-			int maxBits = 0;
-			int[] symbols = new int[4];
-			int numSymbols = BitReader.readFewBits(s, 2) + 1;
-			while (maxBitsCounter != 0) {
-				maxBitsCounter >>= 1;
-				maxBits++;
-			}
-			// TODO: uncomment when codeLengths is reused.
-			// Utils.fillWithZeroes(codeLengths, 0, alphabetSize);
-			for (int i = 0; i < numSymbols; i++) {
-				BitReader.fillBitWindow(s);
-				symbols[i] = BitReader.readFewBits(s, maxBits) % alphabetSize;
-				codeLengths[symbols[i]] = 2;
-			}
-			codeLengths[symbols[0]] = 1;
-			switch (numSymbols) {
-			case 2:
-				codeLengths[symbols[1]] = 1;
-				break;
-			case 4:
-				if (BitReader.readFewBits(s, 1) == 1) {
-					codeLengths[symbols[2]] = 3;
-					codeLengths[symbols[3]] = 3;
-				} else {
-					codeLengths[symbols[0]] = 2;
-				}
-				break;
-			default:
-				break;
-			}
-			ok = checkDupes(symbols, numSymbols);
-		} else { // Decode Huffman-coded code lengths.
-			int[] codeLengthCodeLengths = new int[CODE_LENGTH_CODES];
-			int space = 32;
-			int numCodes = 0;
-			for (int i = simpleCodeOrSkip; i < CODE_LENGTH_CODES && space > 0; i++) {
-				int codeLenIdx = CODE_LENGTH_CODE_ORDER[i];
-				BitReader.fillBitWindow(s);
-				int p = BitReader.peekBits(s) & 15;
-				// TODO: Demultiplex FIXED_TABLE.
-				s.bitOffset += FIXED_TABLE[p] >> 16;
-				int v = FIXED_TABLE[p] & 0xFFFF;
-				codeLengthCodeLengths[codeLenIdx] = v;
-				if (v != 0) {
-					space -= (32 >> v);
-					numCodes++;
-				}
-			}
-			if (space != 0 && numCodes != 1) {
-				ok = 0;
-			}
-			readHuffmanCodeLengths(codeLengthCodeLengths, alphabetSize, codeLengths, s);
-		}
-		if (ok == 0) {
-			throw new BrotliRuntimeException("Can't readHuffmanCode"); // COV_NF_LINE
-		}
-		Huffman.buildHuffmanTable(table, offset, HUFFMAN_TABLE_BITS, codeLengths, alphabetSize);
-	}
+ static void readHuffmanCode(int alphabetSize, int[] table, int offset, State s) {
+ 	int ok = 1;
+ 	int simpleCodeOrSkip;
+ 	BitReader.readMoreInput(s);
+ 	// TODO: Avoid allocation.
+ 	int[] codeLengths = new int[alphabetSize];
+ 	BitReader.fillBitWindow(s);
+ 	simpleCodeOrSkip = BitReader.readFewBits(s, 2);
+ 	if (simpleCodeOrSkip == 1) { // Read symbols, codes & code lengths directly.
+ 		int maxBitsCounter = alphabetSize - 1;
+ 		int maxBits = 0;
+ 		int[] symbols = new int[4];
+ 		int numSymbols = BitReader.readFewBits(s, 2) + 1;
+ 		while (maxBitsCounter != 0) {
+ 			maxBitsCounter >>= 1;
+ 			maxBits++;
+ 		}
+ 		// TODO: uncomment when codeLengths is reused.
+ 		// Utils.fillWithZeroes(codeLengths, 0, alphabetSize);
+ 		for (int i = 0; i <= numSymbols; i++) {
+ 			BitReader.fillBitWindow(s);
+ 			symbols[i] = BitReader.readFewBits(s, maxBits) % alphabetSize;
+ 			codeLengths[symbols[i]] = 2;
+ 		}
+ 		codeLengths[symbols[0]] = 1;
+ 		switch (numSymbols) {
+ 		case 2:
+ 			codeLengths[symbols[1]] = 1;
+ 			break;
+ 		case 4:
+ 			if (BitReader.readFewBits(s, 1) == 1) {
+ 				codeLengths[symbols[2]] = 3;
+ 				codeLengths[symbols[3]] = 3;
+ 			} else {
+ 				codeLengths[symbols[0]] = 2;
+ 			}
+ 			break;
+ 		default:
+ 			break;
+ 		}
+ 		ok = checkDupes(symbols, numSymbols);
+ 	} else { // Decode Huffman-coded code lengths.
+ 		int[] codeLengthCodeLengths = new int[CODE_LENGTH_CODES];
+ 		int space = 32;
+ 		int numCodes = 0;
+ 		for (int i = simpleCodeOrSkip; i < CODE_LENGTH_CODES && space > 0; i++) {
+ 			int codeLenIdx = CODE_LENGTH_CODE_ORDER[i];
+ 			BitReader.fillBitWindow(s);
+ 			int p = BitReader.peekBits(s) & 15;
+ 			// TODO: Demultiplex FIXED_TABLE.
+ 			s.bitOffset += FIXED_TABLE[p] >> 16;
+ 			int v = FIXED_TABLE[p] & 0xFFFF;
+ 			codeLengthCodeLengths[codeLenIdx] = v;
+ 			if (v != 0) {
+ 				space -= (32 >> v);
+ 				numCodes++;
+ 			}
+ 		}
+ 		if (space != 0 && numCodes != 1) {
+ 			ok = 0;
+ 		}
+ 		readHuffmanCodeLengths(codeLengthCodeLengths, alphabetSize, codeLengths, s);
+ 	}
+ 	if (ok == 0) {
+ 		throw new BrotliRuntimeException("Can't readHuffmanCode"); // COV_NF_LINE
+ 	}
+ 	Huffman.buildHuffmanTable(table, offset, HUFFMAN_TABLE_BITS, codeLengths, alphabetSize);
+ }
 
 	private static int decodeContextMap(int contextMapSize, byte[] contextMap, State s) {
 		BitReader.readMoreInput(s);
