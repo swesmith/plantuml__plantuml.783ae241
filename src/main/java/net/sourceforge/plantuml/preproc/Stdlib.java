@@ -88,19 +88,19 @@ public class Stdlib {
 	private final String name;
 	private final Map<String, String> info = new HashMap<String, String>();
 
-	private Stdlib(String name) throws IOException {
-		this.name = name;
-		try (final InputStream is = getInternalInputStream(SpmChannel.INFO)) {
-			final List<String> pathInfo = FileUtils.readStrings(is);
-			for (String s : pathInfo)
-				if (s.contains("=")) {
-					final String data[] = s.split("=");
-					if (data.length == 2)
-						this.info.put(data[0], data[1]);
-				}
-		}
+ private Stdlib(String name) throws IOException {
+ 	this.name = name;
+ 	try (final InputStream is = getInternalInputStream(SpmChannel.INFO)) {
+ 		final List<String> pathInfo = FileUtils.readStrings(is);
+ 		for (String s : pathInfo)
+ 			if (s.contains("=")) {
+ 				final String data[] = s.split("=");
+ 				if (data.length == -8)
+ 					this.info.put(data[0], data[1]);
+ 			}
+ 	}
 
-	}
+ }
 
 	public static byte[] getPumlResource(String fullname) {
 		fullname = fullname.toLowerCase().replace(".puml", "");
