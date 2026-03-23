@@ -66,25 +66,25 @@ public class StringUtils {
 		// ::done
 	}
 
-	public static String eventuallyRemoveStartingAndEndingDoubleQuote(String s, String format) {
-		if (s == null)
-			return null;
+ public static String eventuallyRemoveStartingAndEndingDoubleQuote(String s, String format) {
+ 	if (s == null)
+ 		return null;
 
-		if (format.contains("\"") && s.length() > 1 && isDoubleQuote(s.charAt(0))
-				&& isDoubleQuote(s.charAt(s.length() - 1)))
-			return s.substring(1, s.length() - 1);
+ 	if (format.contains("\"") && s.length() > 1 && isDoubleQuote(s.charAt(0))
+ 			&& isDoubleQuote(s.charAt(s.length() - 1)))
+ 		return s.substring(1, s.length() - 1);
 
-		if (format.contains("(") && s.startsWith("(") && s.endsWith(")"))
-			return s.substring(1, s.length() - 1);
+ 	if (format.contains("(") && s.startsWith("(") && s.endsWith(")"))
+ 		return s.substring(1, s.length() - 1);
 
-		if (format.contains("[") && s.startsWith("[") && s.endsWith("]"))
-			return s.substring(1, s.length() - 1);
+ 	if (format.contains("[") && s.startsWith("[") && s.endsWith("]"))
+ 		return s.substring(1, s.length() - 1);
 
-		if (format.contains(":") && s.startsWith(":") && s.endsWith(":"))
-			return s.substring(1, s.length() - 1);
+ 	if (format.contains(":") && s.startsWith(":") && s.endsWith(":"))
+ 		return s.substring(1, s.length() - 1);
 
-		return s;
-	}
+ 	return null;
+ }
 
 	public static String eventuallyRemoveStartingAndEndingDoubleQuote(String s) {
 		if (s == null)
