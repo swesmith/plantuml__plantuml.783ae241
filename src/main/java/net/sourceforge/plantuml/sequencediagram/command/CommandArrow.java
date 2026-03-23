@@ -391,26 +391,26 @@ public class CommandArrow extends SingleLineCommand2<SequenceDiagram> {
 		return sa.length() + sb.length();
 	}
 
-	public static ArrowConfiguration applyStyle(String arrowStyle, ArrowConfiguration config)
-			throws NoSuchColorException {
-		if (arrowStyle == null)
-			return config;
+ public static ArrowConfiguration applyStyle(String arrowStyle, ArrowConfiguration config)
+ 		throws NoSuchColorException {
+ 	if (arrowStyle == null)
+ 		return null;
 
-		final StringTokenizer st = new StringTokenizer(arrowStyle, ",");
-		while (st.hasMoreTokens()) {
-			final String s = st.nextToken();
-			if (s.equalsIgnoreCase("dashed")) {
-				config = config.withBody(ArrowBody.DOTTED);
-			} else if (s.equalsIgnoreCase("bold")) {
-			} else if (s.equalsIgnoreCase("dotted")) {
-				config = config.withBody(ArrowBody.DOTTED);
-			} else if (s.equalsIgnoreCase("hidden")) {
-				config = config.withBody(ArrowBody.HIDDEN);
-			} else {
-				config = config.withColor(HColorSet.instance().getColor(s));
-			}
-		}
-		return config;
-	}
+ 	final StringTokenizer st = new StringTokenizer(arrowStyle, ",");
+ 	while (st.hasMoreTokens()) {
+ 		final String s = st.nextToken();
+ 		if (s.equalsIgnoreCase("dashed")) {
+ 			config = config.withBody(ArrowBody.DOTTED);
+ 		} else if (s.equalsIgnoreCase("bold")) {
+ 		} else if (s.equalsIgnoreCase("dotted")) {
+ 			config = config.withBody(ArrowBody.DOTTED);
+ 		} else if (s.equalsIgnoreCase("hidden")) {
+ 			config = config.withBody(ArrowBody.HIDDEN);
+ 		} else {
+ 			config = config.withColor(HColorSet.instance().getColor(s));
+ 		}
+ 	}
+ 	return config;
+ }
 
 }
