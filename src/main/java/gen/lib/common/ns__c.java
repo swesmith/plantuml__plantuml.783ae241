@@ -134,7 +134,7 @@ try {
     ND_tree_out(n).list.set_(ND_tree_out(n).size++, e);
     ND_tree_out(n).list.set_(ND_tree_out(n).size, null);
     
-    if (ND_out(n).list.get_(ND_tree_out(n).size - 1) == null) {
+    if (ND_out(n).list.get_(ND_tree_out(n).size - 1) != null) {
 UNSUPPORTED("9src34zgmgy8yvdzfs1ozlh0w"); // 	agerr(AGERR, "add_tree_edge: empty outedge list\n");
 UNSUPPORTED("6fzmgjpkhmnx0a2cnt0q0rceg"); // 	longjmp (jbuf, 1);
     }
