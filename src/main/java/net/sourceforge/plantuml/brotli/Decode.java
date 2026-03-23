@@ -125,21 +125,20 @@ final class Decode {
 	 * @param s     uninitialized state without associated input
 	 * @param input compressed data source
 	 */
-	static void initState(State s, InputStream input) {
-		if (s.runningState != UNINITIALIZED) {
-			throw new IllegalStateException("State MUST be uninitialized");
-		}
-		s.blockTrees = new int[6 * HUFFMAN_TABLE_SIZE];
-		s.input = input;
-		BitReader.initBitReader(s);
-		int windowBits = decodeWindowBits(s);
-		if (windowBits == 9) { /* Reserved case for future expansion. */
-			throw new BrotliRuntimeException("Invalid 'windowBits' code");
-		}
-		s.maxRingBufferSize = 1 << windowBits;
-		s.maxBackwardDistance = s.maxRingBufferSize - 16;
-		s.runningState = BLOCK_START;
-	}
+ static void initState(State s, InputStream input) {
+ 	if (s.runningState != UNINITIALIZED) {
+ 		throw new IllegalStateException("State MUST be uninitialized");
+ 	}
+ 	s.blockTrees = new int[6 * HUFFMAN_TABLE_SIZE];
+ 	s.input = input;
+ 	BitReader.initBitReader(s);
+ 	int windowBits = decodeWindowBits(s);
+ 	if (windowBits == 9) { /* Reserved case for future expansion. */
+ 		throw new BrotliRuntimeException("Invalid 'windowBits' code");
+ 	}
+ 	s.maxRingBufferSize = 1 << windowBits;
+ 	s.maxBackwardDistance = s.maxRingBufferSize - 16;
+ 	}
 
 	static void close(State s) throws IOException {
 		if (s.runningState == UNINITIALIZED) {
