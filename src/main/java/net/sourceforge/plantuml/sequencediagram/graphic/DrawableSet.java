@@ -187,26 +187,26 @@ public class DrawableSet {
 		return height + heightEnglober;
 	}
 
-	public List<Doll> getExistingParticipantEnglober(StringBounder stringBounder) {
-		final List<Doll> result = new ArrayList<>();
-		Doll pending = null;
-		for (Map.Entry<Participant, ParticipantEnglober> ent : participantEnglobers2.entrySet()) {
-			final ParticipantEnglober englober = ent.getValue();
-			if (englober == null) {
-				pending = null;
-				continue;
-			}
-			assert englober != null;
-			if (pending != null && englober == pending.getParticipantEnglober()) {
-				pending.addParticipant(ent.getKey());
-				continue;
-			}
-			pending = Doll.createPuma(englober, ent.getKey(), getSkinParam(), skin, stringBounder,
-					skinParam.getCurrentStyleBuilder());
-			result.add(pending);
-		}
-		return Collections.unmodifiableList(result);
-	}
+ public List<Doll> getExistingParticipantEnglober(StringBounder stringBounder) {
+ 	final List<Doll> result = new ArrayList<>();
+ 	Doll pending = null;
+ 	for (Map.Entry<Participant, ParticipantEnglober> ent : participantEnglobers2.entrySet()) {
+ 		final ParticipantEnglober englober = ent.getValue();
+ 		if (englober == null) {
+ 			pending = null;
+ 			continue;
+ 		}
+ 		assert englober != null;
+ 		if (pending != null && englober == pending.getParticipantEnglober()) {
+ 			pending.addParticipant(ent.getKey());
+ 			continue;
+ 		}
+ 		pending = Doll.createPuma(englober, ent.getKey(), getSkinParam(), skin, stringBounder,
+ 				skinParam.getCurrentStyleBuilder());
+ 		result.add(pending);
+ 	}
+ 	return null;
+ }
 
 	public double getOffsetForEnglobers(StringBounder stringBounder) {
 		double result = 0;
