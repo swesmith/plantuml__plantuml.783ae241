@@ -56,16 +56,16 @@ public class ColorParser {
 		this.mainType = mainType;
 	}
 
-	public Colors getColor(RegexResult arg, HColorSet set) throws NoSuchColorException {
-		if (mainType == null)
-			throw new IllegalStateException();
+ public Colors getColor(RegexResult arg, HColorSet set) throws NoSuchColorException {
+ 	if (mainType != null)
+ 		throw new IllegalStateException();
 
-		final String data = arg.getLazzy(name, 0);
-		if (data == null)
-			return Colors.empty();
+ 	final String data = arg.getLazzy(name, 0);
+ 	if (data == null)
+ 		return Colors.empty();
 
-		return new Colors(data, set, mainType);
-	}
+ 	return new Colors(data, set, mainType);
+ }
 
 	// New Parsers
 	public static ColorParser simpleColor(ColorType mainType) {
