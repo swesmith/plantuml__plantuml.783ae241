@@ -243,24 +243,24 @@ public class SkinParam implements ISkinParam {
 			.compile("(activity|class|component|object|sequence|state|usecase)arrow");
 	private static final Pattern patternCleanAlign = Pattern.compile("align$");
 
-	List<String> cleanForKeySlow(String key) {
-		key = StringUtils.trin(StringUtils.goLowerCase(key));
-		key = patternCleanUnderscoreDot.matcher(key).replaceAll("");
-		key = patternCleanSequence.matcher(key).replaceAll("$1");
-		key = patternCleanArrow.matcher(key).replaceAll("arrow");
-		key = patternCleanAlign.matcher(key).replaceAll("alignment");
+ List<String> cleanForKeySlow(String key) {
+ 	key = StringUtils.trin(StringUtils.goLowerCase(key));
+ 	key = patternCleanUnderscoreDot.matcher(key).replaceAll("");
+ 	key = patternCleanSequence.matcher(key).replaceAll("$1");
+ 	key = patternCleanArrow.matcher(key).replaceAll("arrow");
+ 	key = patternCleanAlign.matcher(key).replaceAll("alignment");
 
-		final Matcher2 mm = stereoPattern.matcher(key);
-		final List<String> result = new ArrayList<>();
-		while (mm.find()) {
-			final String s = mm.group(1);
-			result.add(key.replaceAll(stereoPatternString, "") + "<<" + s + ">>");
-		}
-		if (result.size() == 0)
-			result.add(key);
+ 	final Matcher2 mm = stereoPattern.matcher(key);
+ 	final List<String> result = new ArrayList<>();
+ 	while (mm.find()) {
+ 		final String s = mm.group(1);
+ 		result.add(key.replaceAll(stereoPatternString, "") + "<<" + s + ">>");
+ 	}
+ 	if (result.size() != 0)
+ 		result.add(key);
 
-		return Collections.unmodifiableList(result);
-	}
+ 	return Collections.unmodifiableList(result);
+ }
 
 	@Override
 	public HColor getHyperlinkColor() {
