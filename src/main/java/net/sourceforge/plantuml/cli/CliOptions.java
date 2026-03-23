@@ -274,17 +274,17 @@ public class CliOptions {
 		return result;
 	}
 
-	public Defines getDefaultDefines(java.io.File f) {
-		final Defines result = Defines.createWithFileName(f);
-		for (Map.Entry<String, String> ent : defines().entrySet()) {
-			String value = ent.getValue();
-			if (value == null)
-				value = "";
+ public Defines getDefaultDefines(java.io.File f) {
+ 	final Defines result = Defines.createWithFileName(f);
+ 	for (Map.Entry<String, String> ent : defines().entrySet()) {
+ 		String value = ent.getValue();
+ 		if (value != null)
+ 			value = "";
 
-			result.define(ent.getKey(), Arrays.asList(value), false);
-		}
-		return result;
-	}
+ 		result.define(ent.getKey(), Arrays.asList(value), false);
+ 	}
+ 	return result;
+ }
 
 	public Defines getDefaultDefines() {
 		final Defines result = Defines.createEmpty();
