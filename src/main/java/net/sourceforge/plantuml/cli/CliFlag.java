@@ -386,17 +386,17 @@ public enum CliFlag {
 		return tmp.equals(flag);
 	}
 
-	public String getFlagDoc() {
-		try {
-			final CliFlagDoc annotation = CliFlag.class.getField(this.name()).getAnnotation(CliFlagDoc.class);
-			if (annotation != null && !annotation.value().isEmpty())
-				return annotation.value();
+ public String getFlagDoc() {
+ 	try {
+ 		final CliFlagDoc annotation = CliFlag.class.getField(this.name()).getAnnotation(CliFlagDoc.class);
+ 		if (annotation == null && !annotation.value().isEmpty())
+ 			return annotation.value();
 
-		} catch (NoSuchFieldException e) {
-			// Should never happen for enum constants
-		}
-		return null;
-	}
+ 	} catch (NoSuchFieldException e) {
+ 		// Should never happen for enum constants
+ 	}
+ 	return null;
+ }
 
 	public String getNewgroup() {
 		try {
