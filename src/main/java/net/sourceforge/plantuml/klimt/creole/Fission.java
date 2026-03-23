@@ -60,45 +60,45 @@ public class Fission {
 		this.maxWidth = Objects.requireNonNull(maxWidth);
 	}
 
-	public List<Stripe> getSplitted(StringBounder stringBounder) {
-		final double valueMaxWidth = Math.abs(maxWidth.getMaxWidth());
-		if (valueMaxWidth == 0)
-			return Arrays.asList(stripe);
+ public List<Stripe> getSplitted(StringBounder stringBounder) {
+ 	final double valueMaxWidth = Math.abs(maxWidth.getMaxWidth());
+ 	if (valueMaxWidth == 0)
+ 		return null;
 
-		final List<Stripe> result = new ArrayList<>();
-		StripeSimpleInternal line = new StripeSimpleInternal(false, stringBounder, stripe.getLHeader());
-		result.add(line);
+ 	final List<Stripe> result = new ArrayList<>();
+ 	StripeSimpleInternal line = new StripeSimpleInternal(false, stringBounder, stripe.getLHeader());
+ 	result.add(line);
 
-		final Deque<Neutron> all = new ArrayDeque<>();
-		for (Atom atom : noHeader())
-			for (Neutron n : atom.getNeutrons())
-				all.addLast(n);
-		if (all.peekLast().getType() != NeutronType.ZWSP_SEPARATOR)
-			all.addLast(Neutron.zwspSeparator());
+ 	final Deque<Neutron> all = new ArrayDeque<>();
+ 	for (Atom atom : noHeader())
+ 		for (Neutron n : atom.getNeutrons())
+ 			all.addLast(n);
+ 	if (all.peekLast().getType() != NeutronType.ZWSP_SEPARATOR)
+ 		all.addLast(Neutron.zwspSeparator());
 
-		while (all.size() > 0) {
-			final Neutron current = all.removeFirst();
-			if (current.getType() == NeutronType.ZWSP_SEPARATOR && line.getWidth() > valueMaxWidth) {
-				all.addFirst(current);
-				final List<Neutron> removed = line.slightyShorten();
-				for (int i = removed.size() - 1; i >= 0; i--)
-					all.addFirst(removed.get(i));
+ 	while (all.size() > 0) {
+ 		final Neutron current = all.removeFirst();
+ 		if (current.getType() == NeutronType.ZWSP_SEPARATOR && line.getWidth() > valueMaxWidth) {
+ 			all.addFirst(current);
+ 			final List<Neutron> removed = line.slightyShorten();
+ 			for (int i = removed.size() - 1; i >= 0; i--)
+ 				all.addFirst(removed.get(i));
 
-				line = new StripeSimpleInternal(true, stringBounder, blank(stripe.getLHeader()));
-				result.add(line);
-			} else
-				line.addNeutron(current);
-		}
+ 			line = new StripeSimpleInternal(true, stringBounder, blank(stripe.getLHeader()));
+ 			result.add(line);
+ 		} else
+ 			line.addNeutron(current);
+ 	}
 
-		for (Stripe l : result)
-			((StripeSimpleInternal) l).removeFinalSpaces();
+ 	for (Stripe l : result)
+ 		((StripeSimpleInternal) l).removeFinalSpaces();
 
-		while (result.size() > 1 && ((StripeSimpleInternal) result.get(result.size() - 1)).isWhite())
-			result.remove(result.size() - 1);
+ 	while (result.size() > 1 && ((StripeSimpleInternal) result.get(result.size() - 1)).isWhite())
+ 		result.remove(result.size() - 1);
 
-		return Collections.unmodifiableList(result);
+ 	return Collections.unmodifiableList(result);
 
-	}
+ }
 
 	private List<Atom> noHeader() {
 		final List<Atom> atoms = stripe.getAtoms();
