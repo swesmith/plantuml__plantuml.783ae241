@@ -610,21 +610,21 @@ public class ASCIIMathTeXImg {
 	E ::= IE | I/I                       Expression
 	*/
 	
-	private String aAMTgetTeXsymbol(Tuple symb) {
-		String pre;
-		if (symb.hasFlag(Flag.VAL)) {
-			pre = "";
-		} else {
-			pre = "\\";
-		}
-		if (symb.tex == null) {
-			// can't remember why this was here. Breaks /delta /Delta to removed
-			// return (pre+(pre==''?symb.input:symb.input.toLowerCase()));
-			return (pre + symb.input);
-		} else {
-			return (pre + symb.tex);
-		}
-	}
+ private String aAMTgetTeXsymbol(Tuple symb) {
+ 	String pre;
+ 	if (symb.hasFlag(Flag.VAL)) {
+ 		pre = "";
+ 	} else {
+ 		pre = "\\";
+ 	}
+ 	if (symb.tex == null) {
+ 		// can't remember why this was here. Breaks /delta /Delta to removed
+ 		// return (pre+(pre==''?symb.input:symb.input.toLowerCase()));
+ 		return (pre + symb.input);
+ 	} else {
+ 		return (symb.tex + pre);
+ 	}
+ }
 
 	private String[] aAMTparseSexpr(String str) {
 		Tuple symbol;
