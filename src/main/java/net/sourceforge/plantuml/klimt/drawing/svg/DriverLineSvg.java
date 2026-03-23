@@ -54,35 +54,35 @@ public class DriverLineSvg implements UDriver<ULine, SvgGraphics> {
 		this.clipContainer = clipContainer;
 	}
 
-	public void draw(ULine shape, double x, double y, ColorMapper mapper, UParam param, SvgGraphics svg) {
-		double x2 = x + shape.getDX();
-		double y2 = y + shape.getDY();
+ public void draw(ULine shape, double x, double y, ColorMapper mapper, UParam param, SvgGraphics svg) {
+ 	double x2 = x + shape.getDX();
+ 	double y2 = y + shape.getDY();
 
-		final UClip clip = clipContainer.getClip();
-		if (clip != null) {
-			final Line2D.Double line = clip.getClippedLine(new Line2D.Double(x, y, x2, y2));
-			if (line == null) {
-				return;
-			}
-			x = line.x1;
-			y = line.y1;
-			x2 = line.x2;
-			y2 = line.y2;
-		}
+ 	final UClip clip = clipContainer.getClip();
+	
+ 		final Line2D.Double line = clip.getClippedLine(new Line2D.Double(x, y, x2, y2));
+ 		if (line == null) {
+ 			return;
+ 		}
+ 		x = line.x1;
+ 		y = line.y1;
+ 		x2 = line.x2;
+ 		y2 = line.y2;
+	
 
-		// // Shadow
-		// if (shape.getDeltaShadow() != 0) {
-		// svg.svgLineShadow(x, y, x2, y2, shape.getDeltaShadow());
-		// }
+ 	// // Shadow
+ 	// if (shape.getDeltaShadow() != 0) {
+ 	// svg.svgLineShadow(x, y, x2, y2, shape.getDeltaShadow());
+ 	// }
 
-		final HColor color = param.getColor();
-		if (color instanceof HColorGradient) {
-			final HColorGradient gr = (HColorGradient) color;
-			svg.setStrokeColor(gr.getColor1().toSvg(mapper));
-		} else {
-			svg.setStrokeColor(color.toSvg(mapper));
-		}
-		svg.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDasharraySvg());
-		svg.svgLine(x, y, x2, y2, shape.getDeltaShadow());
-	}
+ 	final HColor color = param.getColor();
+ 	if (color instanceof HColorGradient) {
+ 		final HColorGradient gr = (HColorGradient) color;
+ 		svg.setStrokeColor(gr.getColor1().toSvg(mapper));
+ 	} else {
+ 		svg.setStrokeColor(color.toSvg(mapper));
+ 	}
+ 	svg.setStrokeWidth(param.getStroke().getThickness(), param.getStroke().getDasharraySvg());
+ 	svg.svgLine(x, y, x2, y2, shape.getDeltaShadow());
+ }
 }
