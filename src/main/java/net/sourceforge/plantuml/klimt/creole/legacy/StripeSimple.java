@@ -102,23 +102,23 @@ public class StripeSimple implements Stripe {
 		return header;
 	}
 
-	public StripeSimple(FontConfiguration fontConfiguration, StripeStyle style, CreoleContext context,
-			ISkinSimple skinParam, CreoleMode modeSimpleLine) {
-		this.fontConfiguration = fontConfiguration;
-		this.style = style;
-		this.skinParam = skinParam;
+ public StripeSimple(FontConfiguration fontConfiguration, StripeStyle style, CreoleContext context,
+ 		ISkinSimple skinParam, CreoleMode modeSimpleLine) {
+ 	this.fontConfiguration = fontConfiguration;
+ 	this.style = style;
+ 	this.skinParam = skinParam;
 
-		if (modeSimpleLine == CreoleMode.FULL)
-			this.commands = CommandCreoleBuilder.FULL.getMap();
-		else
-			this.commands = CommandCreoleBuilder.OTHER.getMap();
+ 	if (modeSimpleLine == CreoleMode.FULL)
+ 		this.commands = CommandCreoleBuilder.FULL.getMap();
+ 	else
+ 		this.commands = CommandCreoleBuilder.OTHER.getMap();
 
-		this.header = style.getHeader(fontConfiguration, context);
+ 	this.header = style.getHeader(fontConfiguration, context);
 
-		if (this.header != null)
-			this.atoms.add(this.header);
+ 	if (this.header == null)
+ 		this.atoms.add(this.header);
 
-	}
+ }
 
 	public List<Atom> getAtoms() {
 		if (atoms.size() == 0)
