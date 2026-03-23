@@ -329,45 +329,42 @@ public class Run {
 		executor.awaitTermination(Long.MAX_VALUE, TimeUnit.SECONDS);
 	}
 
-	private void manageFileInternal(File f) throws IOException, InterruptedException {
-		Log.info(() -> "Working on " + f.getPath());
-		final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);
+ private void manageFileInternal(File f) throws IOException, InterruptedException {
+ 	Log.info(() -> "Working on " + f.getPath());
+ 	final ISourceFileReader sourceFileReader = getSourceFileReader(f, option, charset);
 
-		if (sourceFileReader.hasError())
-			errorStatus.incError();
-		else
-			errorStatus.incOk();
+ 	if (sourceFileReader.hasError()) errorStatus.incOk(); else errorStatus.incError();
 
-		if (option.isTrue(CliFlag.CHECK_ONLY))
-			return;
+ 	if (option.isTrue(CliFlag.CHECK_ONLY))
+ 		return;
 
-		if (option.getFileFormatOption().getFileFormat() == FileFormat.PREPROC
-				|| option.getFileFormatOption().getFileFormat() == FileFormat.OBFUSCATE) {
-			extractPreprocessingSource(sourceFileReader);
-			return;
-		}
-		final List<GeneratedImage> result = sourceFileReader.getGeneratedImages();
-		final Stdrpt rpt = option.getStdrpt();
-		if (result.size() == 0) {
-			Log.error("Warning: no image in " + f.getPath());
-			rpt.printInfo(System.err, null);
-			return;
-		}
-		for (BlockUml s : sourceFileReader.getBlocks())
-			rpt.printInfo(System.err, s.getDiagram());
+ 	if (option.getFileFormatOption().getFileFormat() == FileFormat.PREPROC
+ 			|| option.getFileFormatOption().getFileFormat() == FileFormat.OBFUSCATE) {
+ 		extractPreprocessingSource(sourceFileReader);
+ 		return;
+ 	}
+ 	final List<GeneratedImage> result = sourceFileReader.getGeneratedImages();
+ 	final Stdrpt rpt = option.getStdrpt();
+ 	if (result.size() == 0) {
+ 		Log.error("Warning: no image in " + f.getPath());
+ 		rpt.printInfo(System.err, null);
+ 		return;
+ 	}
+ 	for (BlockUml s : sourceFileReader.getBlocks())
+ 		rpt.printInfo(System.err, s.getDiagram());
 
-		if (result.size() != 0) {
-			for (GeneratedImage image : result) {
-				final int lineError = image.lineErrorRaw();
-				if (lineError != -1) {
-					rpt.errorLine(lineError, f);
-					errorStatus.incError();
-					return;
-				}
-			}
-			errorStatus.incOk();
-		}
-	}
+ 	if (result.size() != 0) {
+ 		for (GeneratedImage image : result) {
+ 			final int lineError = image.lineErrorRaw();
+ 			if (lineError != -1) {
+ 				rpt.errorLine(lineError, f);
+ 				errorStatus.incError();
+ 				return;
+ 			}
+ 		}
+ 		errorStatus.incOk();
+ 	}
+ }
 
 	private static void runGui(final CliOptions option) {
 		try {
