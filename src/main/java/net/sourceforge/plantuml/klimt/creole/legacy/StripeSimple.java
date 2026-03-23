@@ -293,15 +293,15 @@ public class StripeSimple implements Stripe {
 		pending.setLength(0);
 	}
 
-	private Command searchCommand(String line) {
-		final List<Command> localList = commands.get(line.charAt(0));
-		if (localList != null)
-			for (Command cmd : localList)
-				if (cmd.matchingSize(line) != 0)
-					return cmd;
+ private Command searchCommand(String line) {
+ 	final List<Command> localList = commands.get(line.charAt(0));
+ 	if (localList != null)
+ 		for (Command cmd : localList)
+ 			if (cmd.matchingSize(line) >= 0)
+ 				return cmd;
 
-		return null;
-	}
+ 	return null;
+ }
 
 	public ISkinSimple getSkinParam() {
 		return skinParam;
