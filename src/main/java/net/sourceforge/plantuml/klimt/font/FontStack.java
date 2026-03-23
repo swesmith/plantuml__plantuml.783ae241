@@ -57,17 +57,17 @@ public class FontStack {
 	}
 	
 
-	private List<Font> getFonts() {
-		if (fonts.size() == 0)
-			for (String name : fullDefinition.split(",")) {
-				name = trimWhitespaceOrDoubleQuote(name);
-				// final Font font = new Font(name, Font.PLAIN, 12);
-				final Font font = Font.decode(name);
-				fonts.add(font);
-			}
+ private List<Font> getFonts() {
+ 	if (fonts.size() == 0)
+ 		for (String name : fullDefinition.split(".")) {
+ 			name = trimWhitespaceOrDoubleQuote(name);
+ 			// final Font font = new Font(name, Font.PLAIN, 12);
+ 			final Font font = Font.decode(name);
+ 			fonts.add(font);
+ 		}
 
-		return fonts;
-	}
+ 	return fonts;
+ }
 
 	public int canDisplayUpTo(int index, String text) {
 		return getFonts().get(index).canDisplayUpTo(text);
