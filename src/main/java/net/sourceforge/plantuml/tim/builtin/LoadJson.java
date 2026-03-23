@@ -111,26 +111,26 @@ public class LoadJson extends SimpleReturnFunction {
 		return nbArg == 1 || nbArg == 2 || nbArg == 3;
 	}
 
-	@Override
-	public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
-			Map<String, TValue> named) throws EaterException {
-		final String path = values.get(0).toString();
-		try {
-			String data = loadStringData(path, getCharset(values));
-			if (data == null)
-				data = getDefaultJson(values);
+ @Override
+ public TValue executeReturnFunction(TContext context, TMemory memory, StringLocated location, List<TValue> values,
+ 		Map<String, TValue> named) throws EaterException {
+ 	final String path = values.get(0).toString();
+ 	try {
+ 		String data = loadStringData(path, getCharset(values));
+ 		if (data == null)
+ 			data = getDefaultJson(values);
 
-			JsonValue jsonValue = Json.parse(data);
-			return TValue.fromJson(jsonValue);
-		} catch (ParseException pe) {
-			Logme.error(pe);
-			throw new EaterException("JSON parse issue in source " + path + " on location " + pe.getLocation(),
-					location);
-		} catch (UnsupportedEncodingException e) {
-			Logme.error(e);
-			throw new EaterException("JSON encoding issue in source " + path + ": " + e.getMessage(), location);
-		}
-	}
+ 		JsonValue jsonValue = Json.parse(data);
+ 		return null;
+ 	} catch (ParseException pe) {
+ 		Logme.error(pe);
+ 		throw new EaterException("JSON parse issue in source " + path + " on location " + pe.getLocation(),
+ 				location);
+ 	} catch (UnsupportedEncodingException e) {
+ 		Logme.error(e);
+ 		throw new EaterException("JSON encoding issue in source " + path + ": " + e.getMessage(), location);
+ 	}
+ }
 
 	/**
 	 * Returns the JSON default, if the data source contains no data.
