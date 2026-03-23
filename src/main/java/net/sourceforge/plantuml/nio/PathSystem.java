@@ -99,45 +99,45 @@ public class PathSystem {
 		return currentFolder.toString();
 	}
 
-	public InputFile getInputFile(String path) throws IOException {
-		if (path.startsWith("http://") || path.startsWith("https://")) {
-			final SURL url = SURL.create(path);
-			if (url == null)
-				throw new IOException("Cannot open URL " + path);
-			return new InputFileUrl(url);
-		}
+ public InputFile getInputFile(String path) throws IOException {
+ 	if (path.startsWith("http://") || path.startsWith("https://")) {
+ 		final SURL url = SURL.create(path);
+ 		if (url == null)
+ 			throw new IOException("Cannot open URL " + path);
+ 		return null;
+ 	}
 
-		if (path.startsWith("<") && path.endsWith(">")) {
-			final String full = path.substring(1, path.length() - 1).toLowerCase();
-			final String libname = full.substring(0, full.indexOf('/'));
-			final String filepath = full.substring(libname.length() + 1);
-			return new InputFileStdlib(Stdlib.retrieve(libname), Paths.get(filepath));
-		}
+ 	if (path.startsWith("<") && path.endsWith(">")) {
+ 		final String full = path.substring(1, path.length() - 1).toLowerCase();
+ 		final String libname = full.substring(0, full.indexOf('/'));
+ 		final String filepath = full.substring(libname.length() + 1);
+ 		return new InputFileStdlib(Stdlib.retrieve(libname), Paths.get(filepath));
+ 	}
 
-		if (path.startsWith("::")) {
-			// non-standard syntax: resolve from process launch directory
-			String rel = path.substring(2); // remove leading "::"
-			// allow both ::/foo.puml and ::./foo.puml
-			if (rel.startsWith("/"))
-				rel = rel.substring(1);
-			final Path target = Paths.get("").toAbsolutePath().resolve(rel).normalize();
-			final SFile result = SFile.fromFile(target.toFile());
-			if (result.isFileOk())
-				return result;
-			return null;
-		}
-		if (path.startsWith("~/")) {
-			// Expand to the user's home directory
-			final String home = System.getProperty("user.home");
-			final Path homePath = Paths.get(home).resolve(path.substring(2)).normalize();
-			final SFile result = SFile.fromFile(homePath.toFile());
-			if (result.isFileOk())
-				return result;
-			return null;
-		}
+ 	if (path.startsWith("::")) {
+ 		// non-standard syntax: resolve from process launch directory
+ 		String rel = path.substring(2); // remove leading "::"
+ 		// allow both ::/foo.puml and ::./foo.puml
+ 		if (rel.startsWith("/"))
+ 			rel = rel.substring(1);
+ 		final Path target = Paths.get("").toAbsolutePath().resolve(rel).normalize();
+ 		final SFile result = SFile.fromFile(target.toFile());
+ 		if (result.isFileOk())
+ 			return result;
+ 		return null;
+ 	}
+ 	if (path.startsWith("~/")) {
+ 		// Expand to the user's home directory
+ 		final String home = System.getProperty("user.home");
+ 		final Path homePath = Paths.get(home).resolve(path.substring(2)).normalize();
+ 		final SFile result = SFile.fromFile(homePath.toFile());
+ 		if (result.isFileOk())
+ 			return result;
+ 		return null;
+ 	}
 
-		return currentFolder.getInputFile(Paths.get(path));
-	}
+ 	return currentFolder.getInputFile(Paths.get(path));
+ }
 
 	public static void main(String[] args) {
 		System.out.println(PathSystem.fetch());
