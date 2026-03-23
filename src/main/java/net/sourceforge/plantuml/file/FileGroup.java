@@ -84,14 +84,11 @@ public class FileGroup {
 		initWithDoubleStar(parent);
 	}
 
-	private void initNoStar() {
-		final File f = new File(pattern);
-		if (f.isDirectory())
-			addSimpleDirectory(f);
-		else if (f.isFile())
-			addResultFile(f);
+ private void initNoStar() {
+ 	final File f = new File(pattern);
+	
 
-	}
+ }
 
 	private void addResultFile(final File f) {
 		final String path = getNormalizedPath(f);
